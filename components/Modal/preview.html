@@ -1,0 +1,18 @@
+<!-- @dsCard group="Containers" height=420 subtitle="danger confirmation (open)" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.CyAc;
+function Demo() {
+  var st = React.useState(true), open = st[0], set = st[1];
+  return h('div', { style: { padding: '24px', minHeight: '372px', background: 'var(--bg)' } },
+    h(C.Button, { onClick: function () { set(true); } }, 'Open modal'),
+    h(C.Modal, { open: open, onClose: function () { set(false); }, tone: 'danger', code: 'RUN-0193 / Confirm', title: 'Purge run cache?',
+      footer: [
+        h(C.Checkbox, { key: 'c', label: 'Also clear logs', className: 'cy-modal__foot-left' }),
+        h(C.Button, { key: 'x', 'data-autofocus': true, onClick: function () { set(false); } }, 'Cancel'),
+        h(C.Button, { key: 'p', variant: 'danger', onClick: function () { set(false); } }, 'Purge')] },
+      h('p', null, 'This deletes 2.4 GB of cached dependencies for this run. The next deploy will reinstall from scratch and take about nine minutes.'),
+      h('p', null, 'This cannot be undone.')));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>

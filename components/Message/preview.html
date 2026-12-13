@@ -1,0 +1,12 @@
+<!-- @dsCard group="Conversation" height=300 subtitle="user · assistant" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.CyAc;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', flexDirection: 'column', gap: '32px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Message, { role: 'user', time: '14:02' },
+      h('p', null, 'Why is the deploy job slower since Tuesday?')),
+    h(C.Message, { role: 'assistant', time: '14:02', meta: 'RUN-0193' },
+      h('p', null, 'The cache key changed. Since the lockfile moved into ', h('code', null, 'packages/'), ', every run misses the dependency cache and reinstalls from scratch.'),
+      h('p', null, 'Pointing the key at the new path should bring build times back to about four minutes.'))));
+</script>

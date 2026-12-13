@@ -1,0 +1,10 @@
+<!-- @dsCard group="Inputs" height=330 subtitle="default · error · multiline" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.CyAc;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Field, { label: 'Callsign', code: 'MAX 16', placeholder: 'e.g. Kestrel', hint: 'Visible to your squad.' }),
+    h(C.Field, { label: 'Route ID', code: 'RT-', defaultValue: 'RT-9X', error: 'Route not found in this sector.' }),
+    h('div', { style: { gridColumn: '1 / -1' } }, h(C.Field, { label: 'Debrief', code: 'OPTIONAL', multiline: true, rows: 3, placeholder: 'What happened on this run?' }))));
+</script>

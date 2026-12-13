@@ -1,0 +1,65 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Reference": {
+      "name": "Reference",
+      "tile": "m",
+      "order": [
+        "reference-a.svg",
+        "reference-b.svg",
+        "reference-c.svg"
+      ],
+      "files": {
+        "reference-a.svg": {
+          "name": "reference-a.svg",
+          "blob": "00b22e443f0468c9401a01a80421d528",
+          "size": 2482,
+          "type": "image/svg+xml"
+        },
+        "reference-b.svg": {
+          "name": "reference-b.svg",
+          "blob": "e0d3ffa2637f5b11681a56a0be30ffb5",
+          "size": 3771,
+          "type": "image/svg+xml"
+        },
+        "reference-c.svg": {
+          "name": "reference-c.svg",
+          "blob": "61fa965039f15531aff2221918aaff3a",
+          "size": 5889,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-17T16:40:58Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [
+    "Reference"
+  ],
+  "lastChange": {
+    "at": "2026-12-06T13:03:00Z",
+    "by": "Claude",
+    "note": "Reference asset group: loader masks A, B, C traced from the source capture",
+    "via": "Claude (chat)"
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "CyAc",
+  "sections": {},
+  "title": "CyAc"
+}

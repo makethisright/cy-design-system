@@ -1,0 +1,14 @@
+<!-- @dsCard group="Conversation" height=330 subtitle="idle · busy" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.CyAc;
+var tools = [
+  h(C.Button, { key: 'a', variant: 'ghost', size: 's', 'aria-label': 'Attach file' }, '+ File'),
+  h(C.Menu, { key: 'm', size: 's', variant: 'ghost', placement: 'top', value: 'deep', items: [
+    { value: 'fast', label: 'Fast', code: 'F1' }, { value: 'deep', label: 'Deep', code: 'F2' }] })
+];
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Composer, { placeholder: 'Ask about the deploy pipeline', tools: tools }),
+    h(C.Composer, { defaultValue: 'Rewrite the cache key to use the new lockfile path and open a PR.', busy: true, tools: tools })));
+</script>
