@@ -39,7 +39,7 @@ Stills pulled from the CyberAcme faction intro (not stored in this system) set t
 
 1. **Signal over surface.** Neutrals do 90% of the work. `acid` is the primary accent and the only colour that means "this, now". If two things are acid, neither is. `brand` green is a quieter second green, never a signal.
 2. **Label everything.** Index codes, field names, units and states are set as markings in `label` (mono); prose stays in Inter. A panel without a marking is unfinished.
-3. **Hard corners.** `radius-0` everywhere. `radius-pill` exists only for status dots and the capsule loader.
+3. **Hard corners by default.** Everything is `radius-0` unless the component's own README explicitly allows rounding, and names the token. Allowed today: `radius-pill` on status dots, the capsule `Loader` and `Thinking`'s mini pills; `radius-1` on `Checkbox`. Anything not on that list stays square. To allow rounding somewhere new, add it to that component's README and to this list in the same change.
 4. **Lines, not shadows.** Depth comes from `surface` steps and `hairline` rules. No drop shadows, no blur, no glass.
 5. **Make weird cool, once.** One strange gesture per screen: a serif interruption, an oversized numeral, a dither field. Never all three.
 

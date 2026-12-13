@@ -32,3 +32,7 @@ A mask reads as a glyph only if the empty space carries the shape. Density is no
 The source's own masks are in the `Reference` asset group (`assets/Reference/masks.json`), for comparison only.
 
 Don't: colour a glyph by state, run it next to the capsule `Loader`, put it on an `AcidGround` (the flash disappears), or use it for waits under ~1s. A wait that short never gets past the first mask.
+
+## Source
+
+The timings above come from a frame-by-frame teardown of the source capture: `reference/glyph-teardown/index.html` (open it locally; it has a live prototype, per-cell envelope data and the frame strips). CyAc differs in three places: square cells (`radius-0`, since GlyphLoader isn't on the list of components allowed to round) at 84% of the pitch instead of rounded cells at ~86%, its own masks instead of the source's, and strays that stop at r ≈ 11–12 so they stay inside the canvas's 4-cell halo.

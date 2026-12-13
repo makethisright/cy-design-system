@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading glyph teardown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: terse engineering teardown, the kind a UI team pins next to the ticket.
+   IDEA: a frame-by-frame inspection sheet: live specimen on top, measurements under it.
+   PICTURE: the running indicator itself, on its own near-black stage, cycling A→B→C.
+   COLOUR+TYPE: game palette (#121114, ghost, grey, acid lime) for the stage; page in ink on paper / paper on ink. Archivo condensed + JetBrains Mono for values.
+   LAYOUT: stage + controls first, then sections with numbers set in tables and frame strips in snap scrollers. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f3ef,#0d0c0f);--ink:light-dark(#141317,#e9e9ec);--mute:light-dark(#5b5b66,#9a9aa4);
+ --line:light-dark(#d9d9d2,#26252b);--card:light-dark(#ffffff,#16151a);--lime:#c2fe03;--stage:#121114}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.6vw,50px)/1.05 Archivo,sans-serif;font-stretch:78%;margin:0 0 10px;text-wrap:balance}
+h2{font:800 32px/1.05 Archivo,sans-serif;font-stretch:80%;margin:0 0 14px;text-wrap:balance}
+h3{font:700 19px/1.2 Archivo,sans-serif;margin:22px 0 8px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{color:var(--mute);font-size:17px}
+code,.m{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:6px;font-size:14px}
+nav.scroll a:hover{background:var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:64px}
+/* stage */
+.stagebox{background:var(--stage);border-radius:10px;overflow:hidden;position:relative}
+.fig{position:relative;height:clamp(340px,52vw,500px)}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;top:12px;font:12px/1.4 "JetBrains Mono",monospace;color:#8c8c96;pointer-events:none}
+.hud b{color:#c2fe03;font-weight:600}
+.tl{position:relative;height:30px;margin:0 14px 12px;border-top:1px solid #2a2930}
+.tl i{position:absolute;top:-1px;width:1px;height:10px;background:#55545e}
+.tl span{position:absolute;top:10px;transform:translateX(-50%);font:11px "JetBrains Mono",monospace;color:#8c8c96;white-space:nowrap}
+.tl .ph{position:absolute;top:-4px;width:2px;height:16px;background:#c2fe03}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);color:var(--ink);font:500 15px Archivo,sans-serif;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+label.k{font-size:14px;color:var(--mute);display:inline-flex;gap:8px;align-items:center}
+select{font:16px Archivo,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 18px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:13px;color:var(--mute)}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+.scroll{overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card img{width:100%;display:block;border-radius:6px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw div{display:flex;gap:8px;align-items:center;font-size:14px}
+.sw i{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);flex:none}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.end .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--stage);border-radius:8px;padding:8px}
+.end canvas,.end img{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;object-fit:contain}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;width:150px}
+.strip img{width:150px;height:150px;object-fit:contain;image-rendering:pixelated;background:var(--stage);border-radius:6px;display:block}
+.strip figcaption{font:12px "JetBrains Mono",monospace;color:var(--mute);margin-top:4px}
+.chart{position:relative;height:260px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;font:13px/1.5 "JetBrains Mono",monospace}
+.copy{float:right;min-height:36px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:12px"><div class="wrap">
+<h1>Marathon's loading glyph: three end states, one outward wave</h1>
+<p class="lede">Teardown of the 24.8 s capture (1280×720, 30 fps): a 17×17 mirrored cell grid that morphs ∅ → A → B → C, one ring at a time from the centre, every ≈2.45 s. The prototype below is driven by the measured numbers.</p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#proto">Prototype</a><a href="#variants">Three iterations</a><a href="#grid">Grid &amp; palette</a><a href="#states">End states</a><a href="#wave">Outward wave</a><a href="#timing">Intervals</a><a href="#frames">Frames</a><a href="#params">Parameters</a></nav>
+
+<section class="band" id="proto"><div class="wrap">
+<div class="stagebox">
+ <div class="fig"><canvas id="stage" aria-label="Animated loading indicator prototype"></canvas><div class="hud" id="hud"></div></div>
+ <div class="tl" id="tl"></div>
+</div>
+<div class="ctrl">
+ <div class="seg" id="vSeg" role="group" aria-label="Iteration"><button data-v="inline" aria-pressed="true">1 · Inline</button><button data-v="field">2 · Full field</button><button data-v="dim">3 · Dimmed</button></div>
+ <div class="seg" role="group" aria-label="Playback"><button id="play" aria-pressed="true">Pause</button><button data-go="A">→ A</button><button data-go="B">→ B</button><button data-go="C">→ C</button></div>
+ <label class="k">Loop <select id="loop"><option value="cap">As captured: A→B→C, exit, rebuild</option><option value="cont">Continuous: A→B→C→A (extrapolated)</option></select></label>
+ <label class="k">Speed <select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label>
+ <label class="k">Scale <select id="zoom"><option value="0">Fit</option><option value="1">1× capture</option><option value="2">2×</option><option value="3">3× (≈4K)</option></select></label>
+</div>
+<p class="note">The → buttons pause the auto-cycle and morph straight to that state from whatever is on screen.</p>
+</div></section>
+
+<section class="band" id="variants"><div class="wrap">
+<h2>Three iterations of the same glyph</h2>
+<p>The same grid, palette and wave appear three times in the capture, each with its own scale, placement and treatment. The pitch ratio between them is 1 : 1.83 : 1.5.</p>
+<div class="grid3">
+ <div class="card"><img src="img/ov1.jpg" alt="Iteration 1: small glyph lower right with Signing in label" loading="lazy"><h3>1 · Inline, labelled</h3><p class="note">2.37–9.10 s. Pitch 4.75 px. Centre at (946, 499) ≈ 73.9 % / 69.3 %. "Signing in…" in #A6A6A6 mono, cap height ≈ 1.7 pitches, right edge 11.5 pitches left of centre, vertically on the centre row. Plays ∅→A→B→C, then exits.</p></div>
+ <div class="card"><img src="img/ov2.jpg" alt="Iteration 2: larger glyph at screen centre over a tiled ghost field" loading="lazy"><h3>2 · Full field, centred</h3><p class="note">12.80–15.3 s. Pitch 8.70 px. Dead centre (640, 360). Every cell of a full-screen field is painted ghost, with darker gutters and tiny cross marks at intersections. Rounded corners are visible here. Plays ∅→A only.</p></div>
+ <div class="card"><img src="img/ov3.jpg" alt="Iteration 3: dim glyph lower right" loading="lazy"><h3>3 · Dimmed, unlabelled</h3><p class="note">17.00–20.77 s. Pitch 7.13 px. Centre (1029, 533) ≈ 80.4 % / 74.1 %. The whole glyph sits at ≈50 % opacity (grey 59,59,71 and lime peak 108,137,17 over the same background). Plays ∅→A→B; the screen fades before C.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="grid"><div class="wrap">
+<h2>Grid, cell and palette</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Property</th><th>Value</th><th>How it was measured</th></tr></thead>
+<tbody>
+<tr><td>Footprint</td><td>17 × 17 cells max (state C fills it)</td><td>Union of all settled frames</td></tr>
+<tr><td>Origin</td><td>Centre cell (8, 8); every state is centred on it vertically and horizontally</td><td>A spans rows 2–14, B 1–15, C 0–16</td></tr>
+<tr><td>Symmetry</td><td>Mirror about the vertical axis, cell for cell, including flash timing</td><td>Left/right cells share onset frames</td></tr>
+<tr><td>Pitch @ 720p capture</td><td><span class="m">4.75 / 8.70 / 7.13 px</span> (≈ 14.3 / 26 / 21.4 px at 4K)</td><td>Fourier fit on gutter periodicity, ±0.02 px</td></tr>
+<tr><td>Cell</td><td>Rounded square ≈ 86 % of pitch, corner radius ≈ 22 % of the cell, dark gap between neighbours</td><td>Iteration 2 profile; at 4.75 px the rounding is sub-pixel</td></tr>
+<tr><td>Field (iteration 2)</td><td>Ghost tiles everywhere, gutter ≈ #141317, intersection marks ≈ #100F12</td><td>Background sampling</td></tr>
+</tbody></table></div>
+<h3>Cell states</h3>
+<div class="sw">
+ <div><i style="background:#121114"></i><span>Off / background <code>#121114</code></span></div>
+ <div><i style="background:#1d1e23"></i><span>Ghost <code>#1D1E23</code></span></div>
+ <div><i style="background:#6a6b7a"></i><span>Grey (settled) <code>#6A6B7A</code></span></div>
+ <div><i style="background:#c2fe03"></i><span>Lime (flash peak) <code>#C2FE03</code></span></div>
+</div>
+<p class="note" style="margin-top:10px">Values are H.264 samples, so expect ±3 per channel. Settled grey drifts to about #65677A once the flash has fully decayed.</p>
+</div></section>
+
+<section class="band" id="states"><div class="wrap">
+<h2>The three end states</h2>
+<p>Each state is a separate mask. They are not supersets of each other: going A→B removes 15 cells, going B→C removes 33. Left is the extracted mask, right is the captured frame.</p>
+<div class="end" id="endGrid"></div>
+<div class="scroll"><table>
+<thead><tr><th>State</th><th>Cells</th><th>Bounding box</th><th>Max wave radius</th><th>Added / kept / removed vs previous</th></tr></thead>
+<tbody id="stateRows"></tbody></table></div>
+</div></section>
+
+<section class="band" id="wave"><div class="wrap">
+<h2>How it animates outward</h2>
+<p>A morph is one circular wavefront leaving the centre cell. A cell's trigger time is its Euclidean distance from (8, 8) times ≈130 ms. The best linear fits per cycle came out at 4.5, 3.9 and 4.2 frames per cell, correlation 0.94–0.97. Chebyshev distance fits worse, so the front is round, not square.</p>
+<p>What a cell does as the front passes depends on its role in the transition:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Role</th><th>Behaviour</th><th>Timing (relative to the cell's flash peak)</th></tr></thead>
+<tbody>
+<tr><td>Added (off → on)</td><td>Fades in as a ghost first, then flashes lime and decays to grey</td><td>Ghost from −500 ms (spread 250–700), rise −130 → 0, decay 0 → +370</td></tr>
+<tr><td>Kept (on → on)</td><td>Re-flashes. Every cell of the new state flashes, not only the new ones</td><td>Rise −130 → 0, decay 0 → +370</td></tr>
+<tr><td>Removed (on → off)</td><td>Drops grey → ghost, lingers, then disappears</td><td>Starts ≈ +270 ms after the lime front at that radius, 130 ms to ghost, holds ≈ 400 ms, fades out over ≈ 200 ms</td></tr>
+<tr><td>Strays, build only</td><td>Only when building from empty (∅→A): about 6–10 mirrored pairs appear just outside the final footprint (r ≈ 8.5–10). They brighten from ~20 % to full ghost, step outward one cell at a time faster than the main front, and vanish abruptly at r ≈ 12–13.5</td><td>Born with the first centre flash. ≈ 85–120 ms per cell, so ≈ 0.45 s in total. Iterations 1 and 3 match</td></tr>
+<tr><td>Strays, later morphs</td><td>A→B and B→C have no burst. A few off cells right at the wavefront rise ~1.5 levels above background (≈ 10 % of ghost) for a few frames, almost invisible</td><td>Sit at the front radius, so they also move outward</td></tr>
+<tr><td>Exit</td><td>No wave: every lit cell drops to ghost in ≈ 100 ms and is gone ≈ 30 ms later</td><td>9.00 → 9.10 s in iteration 1</td></tr>
+</tbody></table></div>
+<h3>Per-cell envelope (154 flashes, median)</h3>
+<p class="note">Dots: measured G−B (lime-ness) and luminance, aligned on the frame where the cell crosses into lime, each normalised from its ghost level (0) to its peak (1). Lines: the model the prototype uses: linear rise over 130 ms, then an ease-out decay to grey, <code>1 − (1 − u)^1.6</code> over 370 ms.</p>
+<div class="chart"><svg id="env" role="img" aria-label="Envelope chart"></svg></div>
+<h3>Ring onset (median frame of first lime, 30 fps)</h3>
+<div class="scroll"><table>
+<thead><tr><th>Radius (cells)</th><th style="text-align:right">1</th><th style="text-align:right">2</th><th style="text-align:right">3</th><th style="text-align:right">4</th><th style="text-align:right">5</th><th style="text-align:right">6</th><th style="text-align:right">7</th><th style="text-align:right">8</th><th style="text-align:right">9</th></tr></thead>
+<tbody>
+<tr><td>A→B (iter 1)</td><td class="n">146</td><td class="n">150</td><td class="n">155</td><td class="n">160</td><td class="n">161</td><td class="n">164</td><td class="n">168</td><td class="n">176</td><td class="n">–</td></tr>
+<tr><td>B→C (iter 1)</td><td class="n">221</td><td class="n">224</td><td class="n">228</td><td class="n">236</td><td class="n">240</td><td class="n">242</td><td class="n">247</td><td class="n">250</td><td class="n">253</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="timing"><div class="wrap">
+<h2>Intervals</h2>
+<p>Successive morphs start every <strong>≈2.45 s</strong> (measured 2.37, 2.50 and 2.47 s from first lime to first lime). Morphs get longer as the shape grows: ∅→A 1.07 s, A→B 1.33 s, B→C ≈1.9 s from first flash to last cell settled. The rest of each step is a static hold, preceded by ≈0.45 s of ghost pre-roll.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Time</th><th>Iteration</th><th>Event</th></tr></thead>
+<tbody id="tRows"></tbody></table></div>
+<p class="note">Two stretches of the capture are frozen frames, which looks like an app stall, not part of the design: frames 85–96 (2.83–3.20 s) and 408–440 (13.60–14.67 s). The ∅→A duration is taken from iteration 3, which has no stall.</p>
+</div></section>
+
+<section class="band" id="frames"><div class="wrap">
+<h2>Frames</h2>
+<div id="strips"></div>
+</div></section>
+
+<section class="band" id="params"><div class="wrap">
+<h2>Parameters</h2>
+<p>The constants driving the prototype. Masks are 17 rows of 17 characters, with <code>#</code> meaning on.</p>
+<button class="seg copy" id="cp" style="padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 15px Archivo">Copy</button>
+<pre id="pj"></pre>
+</div></section>
+
+<script>
+{
+const S={A:[".................",".................",".......###.......",".......#.#.......","......#####......",".......###.......","......#.#.#......",".......###.......","......#.#.#......",".......###.......","......#.#.#......",".......###.......","......#.#.#......",".......###.......",".......###.......",".................","................."],
+B:[".................",".......###.......",".......#.#.......","..#....###....#..","...##.#.#.#.##...","....#.##.##.#....","...#.#.###.#.#...",".....##.#.##.....","......##.##......",".....#.###.#.....","......#.#.#......","......##.##......",".......###.......","......#.#.#......",".......#.#.......",".......###.......","................."],
+C:["..#....#.#....#..",".##....#.#....##.","####...#.#...####","..#.#...#...#.#..","..#.##..#..##.#..","...#.#######.#...","..#############..","..##.#.###.#.##..","..##....#....##..",".#.....#.#.....#.","......#####......","....##..#..##....","...###.....###...","..#.#.......#.#..","....#.......#....","....#.......#....",".....#.....#....."]};
+const P={grid:17,centre:[8,8],msPerCell:130,riseMs:130,decayMs:370,decayEase:1.6,ghostLeadMs:500,ghostFadeMs:100,removeLagMs:270,removeFadeMs:130,ghostHoldMs:400,ghostOutMs:200,stepMs:2450,
+ strays:{burstPairs:9,startRadius:[8.5,10],msPerCell:[85,120],endRadius:[11.5,13.5],rampMs:250,startAlpha:0.2,frontPairsPerS:4,frontAlpha:0.12},exitFadeMs:100,exitGoneMs:130,blankAfterExitMs:700,
+ colors:{bg:"#121114",ghost:"#1D1E23",grey:"#6A6B7A",lime:"#C2FE03",label:"#A6A6A6",fieldGutter:"#141317",fieldMark:"#100F12"},
+ variants:{inline:{pitch720:4.75,opacity:1,field:false,label:"Signing in…",centre:[0.739,0.693]},field:{pitch720:8.70,opacity:1,field:true,centre:[0.5,0.5]},dim:{pitch720:7.13,opacity:0.5,field:false,centre:[0.804,0.741]}}};
+const N=17,C0=8;
+const mask=k=>{const m=new Uint8Array(N*N);S[k].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')m[y*N+x]=1}));return m};
+const M={A:mask('A'),B:mask('B'),C:mask('C'),E:new Uint8Array(N*N)};
+const R=new Float32Array(N*N);for(let i=0;i<N*N;i++)R[i]=Math.hypot(i%N-C0,(i/N|0)-C0);
+const GH=[29,30,35],GR=[106,107,122],LI=[194,254,3];
+const mix=(a,b,t)=>{t=Math.max(0,Math.min(1,t));return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,(a[3]??1)+((b[3]??1)-(a[3]??1))*t]};
+const OFF=[29,30,35,0],G=[...GH,1],Y=[...GR,1],L=[...LI,1];
+// morph state
+let from=M.E,to=M.E,mT=-1e9,exitT=null,spark=[],seed=(Date.now()%2147483646)+1,lastT=0;
+const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function flashCol(base,t,f){ // base colour before flash
+ if(t<f-P.riseMs)return base; if(t<f)return mix(base,L,(t-(f-P.riseMs))/P.riseMs); const u=Math.min(1,(t-f)/P.decayMs);return mix(L,Y,1-Math.pow(1-u,P.decayEase))}
+function cellCol(i,t){ // t = ms since morph start
+ const a=from[i],b=to[i],f=P.ghostLeadMs+R[i]*P.msPerCell;
+ if(a&&b)return flashCol(Y,t,f);
+ if(!a&&b){const g0=f-P.ghostLeadMs;if(t<g0)return OFF;const base=mix(OFF,G,(t-g0)/P.ghostFadeMs);return flashCol(base,t,f)}
+ if(a&&!b){const r=f+P.removeLagMs;if(t<r)return Y;if(t<r+P.removeFadeMs)return mix(Y,G,(t-r)/P.removeFadeMs);const h=r+P.removeFadeMs+P.ghostHoldMs;return t<h?G:mix(G,OFF,(t-h)/P.ghostOutMs)}
+ return OFF}
+function morphTo(k,now){ // bake current target as the new 'from'
+ from=exitT!==null?M.E:to; to=M[k]; mT=now; exitT=null; cur=k;
+ if(!from.some(v=>v)){spark=[];const S2=P.strays,u=(a,b)=>a+rnd()*(b-a);
+  for(let n=0;n<S2.burstPairs;n++){const th=u(-Math.PI/2+.25,Math.PI/2-.12);spark.push({kind:'b',th,r0:u(...S2.startRadius),v:u(...S2.msPerCell),rEnd:u(...S2.endRadius),born:now+P.ghostLeadMs-150+rnd()*150})}}}
+function exit(now){exitT=now}
+let cur='E';
+// sequence
+const seqCap=[[0,'A'],[2450,'B'],[4900,'C'],[7350,'X']],capLen=7350+P.blankAfterExitMs;
+const seqCont=[[0,'B'],[2450,'C'],[4900,'A']],contLen=7350;
+let auto=true,clock=0,last=null,speed=1,loop='cap',idx=0,started=false,variant='inline',zoom=0;
+function resetSeq(){clock=0;idx=0;from=M.E;to=M.E;exitT=null;cur='E';spark=[];started=false}
+function tick(dt){
+ if(!auto)return; clock+=dt;
+ if(loop!=='cont'){while(idx<seqCap.length&&clock>=seqCap[idx][0]){const [,k]=seqCap[idx++];k==='X'?exit(T):morphTo(k,T)}
+  if(clock>=capLen){clock-=capLen;idx=0;from=M.E;to=M.E;exitT=null;cur='E'}}
+ else{if(!started){started=true;if(cur==='E'){morphTo('A',T);clock=0;idx=0;return}}
+  const t0=clock-2450; if(t0<0)return;
+  while(idx<seqCont.length&&t0>=seqCont[idx][0]){morphTo(seqCont[idx++][1],T)}
+  if(t0>=contLen){clock-=contLen;idx=0}}
+}
+let T=0; // morph timebase (scaled ms)
+const cv=document.getElementById('stage'),cx=cv.getContext('2d'),hud=document.getElementById('hud');
+function rr(x,y,s,r){cx.beginPath();cx.roundRect?cx.roundRect(x,y,s,s,r):cx.rect(x,y,s,s);cx.fill()}
+function pitchFor(v,W,H){const p=P.variants[v].pitch720; if(zoom)return p*zoom; const lim=Math.min(H*.82/N,W*.7/N,v==='inline'?W*.92/36:1e9); return Math.max(1,Math.min(4,Math.floor(lim/p)))*p}
+function draw(){
+ const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);const V=P.variants[variant],p=pitchFor(variant,W,H);
+ cx.fillStyle=V.field?P.colors.fieldGutter:P.colors.bg;cx.fillRect(0,0,W,H);
+ const ox=Math.round(variant==='inline'?W/2+p:W/2-p*N/2),oy=Math.round(H/2-p*N/2);
+ const s=p*.86,o=(p-s)/2,rad=s*.22;
+ if(V.field){cx.fillStyle=P.colors.ghost;const x0=ox-Math.ceil(ox/p)*p,y0=oy-Math.ceil(oy/p)*p;
+  for(let y=y0;y<H;y+=p)for(let x=x0;x<W;x+=p)rr(x+o,y+o,s,rad);
+  cx.fillStyle=P.colors.fieldMark;const a=Math.max(1,p*.16),w=Math.max(1,p*.06);
+  for(let y=y0;y<H;y+=p)for(let x=x0;x<W;x+=p){cx.fillRect(x-a,y-w/2,a*2,w);cx.fillRect(x-w/2,y-a,w,a*2)}}
+ if(V.label){cx.fillStyle=P.colors.label;cx.font=`${Math.round(p*2.2)}px "JetBrains Mono",monospace`;cx.textAlign='right';cx.textBaseline='middle';cx.fillText(V.label,ox+(C0+.5-11.5)*p,oy+C0*p+p/2)}
+ cx.globalAlpha=V.opacity;const t=T-mT;
+ for(let i=0;i<N*N;i++){let c=cellCol(i,t);
+  if(exitT!==null){const e=T-exitT;if(c[3]>0)c=e<P.exitFadeMs?mix(c,G,e/P.exitFadeMs):e<P.exitGoneMs?G:OFF}
+  if(c[3]<=0.01)continue;cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3]})`;rr(ox+(i%N)*p+o,oy+(i/N|0)*p+o,s,rad)}
+ // strays: (1) outward burst on a build from empty, (2) near-invisible flecks riding the wavefront
+ const dtS=Math.max(0,T-lastT);lastT=T;
+ const front=(t-P.ghostLeadMs)/P.msPerCell,rM=R.reduce((m,r,i)=>(to[i]||from[i])?Math.max(m,r):m,0);
+ if(exitT===null&&front>0&&front<rM+1&&rnd()<dtS/1000*P.strays.frontPairsPerS){
+  const c=[];for(let i=0;i<N*N;i++)if(!to[i]&&!from[i]&&Math.abs(R[i]-front)<.7&&(i%N)>C0)c.push(i);
+  if(c.length){const i=c[rnd()*c.length|0];spark.push({kind:'f',dx:i%N-C0,dy:(i/N|0)-C0,t:T,l:130+rnd()*140})}}
+ spark=spark.filter(q=>q.kind==='b'?(T<q.born||q.r0+(T-q.born)/q.v<q.rEnd):T-q.t<q.l);
+ if(exitT===null)for(const q of spark){let dx,dy,a;
+  if(q.kind==='b'){if(T<q.born)continue;const e=T-q.born,r=q.r0+e/q.v;dx=Math.round(Math.cos(q.th)*r);dy=Math.round(Math.sin(q.th)*r);a=Math.min(1,P.strays.startAlpha+(1-P.strays.startAlpha)*e/P.strays.rampMs)}
+  else{dx=q.dx;dy=q.dy;a=P.strays.frontAlpha}
+  cx.fillStyle=`rgba(29,30,35,${a})`;rr(ox+(C0+dx)*p+o,oy+(C0+dy)*p+o,s,rad);rr(ox+(C0-dx)*p+o,oy+(C0+dy)*p+o,s,rad)}
+ cx.globalAlpha=1;
+ const ph=exitT!==null?'exit':(cur==='E'?'idle':(t<P.ghostLeadMs+R.reduce((m,r,i)=>to[i]?Math.max(m,r):m,0)*P.msPerCell+P.decayMs?'morph → <b>'+cur+'</b>':'hold <b>'+cur+'</b>'));
+ hud.innerHTML=`${ph} · pitch ${(p).toFixed(2)} px · ${auto?(clock/1000).toFixed(2)+' s':'manual'}`;
+ const L2=loop!=='cont'?capLen:contLen+2450;document.getElementById('phd').style.left=(Math.min(1,clock/L2)*100)+'%';
+}
+function buildTL(){const tl=document.getElementById('tl'),L2=loop!=='cont'?capLen:contLen+2450;
+ const mk=loop==='cap'?[[0,'∅→A'],[2450,'A→B'],[4900,'B→C'],[7350,'exit']]:[[0,'∅→A'],[2450,'A→B'],[4900,'B→C'],[7350,'C→A'],[9800,'loop']];
+ tl.innerHTML=mk.map(([t,l])=>`<i style="left:${t/L2*100}%"></i><span style="left:${Math.min(96,Math.max(3,t/L2*100))}%">${l}</span>`).join('')+'<b class="ph" id="phd"></b>'}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(ts){if(last===null)last=ts;const dt=Math.min(100,ts-last)*speed;last=ts;T+=dt;tick(dt);draw();requestAnimationFrame(frame)}
+if(reduce){auto=false;morphTo('C',-1e5)}
+buildTL();requestAnimationFrame(frame);
+const playB=document.getElementById('play');const syncPlay=()=>{playB.textContent=auto?'Pause':'Play';playB.setAttribute('aria-pressed',auto)};syncPlay();
+playB.onclick=()=>{auto=!auto;if(auto&&cur!=='E'&&loop!=='cont'){resetSeq()}syncPlay()};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{auto=false;syncPlay();morphTo(b.dataset.go,T)});
+document.querySelectorAll('#vSeg button').forEach(b=>b.onclick=()=>{variant=b.dataset.v;document.querySelectorAll('#vSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.getElementById('loop').onchange=e=>{loop=e.target.value;resetSeq();buildTL();auto=true;syncPlay()};
+document.getElementById('speed').onchange=e=>speed=+e.target.value;
+document.getElementById('zoom').onchange=e=>zoom=+e.target.value;
+
+// end states
+const caps={A:['end_110.png','end_444.png','end_545.png'],B:['end_195.png','end_620.png'],C:['end_268.png']};
+document.getElementById('endGrid').innerHTML=['A','B','C'].map(k=>`<div><h3>State ${k}</h3><div class="pair"><canvas data-m="${k}" width="170" height="170"></canvas><img src="img/${caps[k][0]}" alt="Captured state ${k}" loading="lazy"></div><p class="note">Also captured in: ${k==='A'?'iterations 2 and 3':k==='B'?'iteration 3':'iteration 1 only'}</p></div>`).join('');
+document.querySelectorAll('canvas[data-m]').forEach(c=>{const g=c.getContext('2d'),m=M[c.dataset.m];g.fillStyle='#121114';g.fillRect(0,0,170,170);
+ for(let i=0;i<N*N;i++){g.fillStyle=m[i]?'#6a6b7a':'#18171c';const x=(i%N)*10,y=(i/N|0)*10;g.beginPath();g.roundRect?g.roundRect(x+1,y+1,8.6,8.6,2):g.rect(x+1,y+1,8.6,8.6);g.fill()}
+ g.strokeStyle='#c2fe03';g.lineWidth=1;g.strokeRect(80.5,80.5,9,9)});
+const cnt=m=>m.reduce((a,b)=>a+b,0),bbox=m=>{let x0=N,x1=-1,y0=N,y1=-1;m.forEach((v,i)=>{if(v){const x=i%N,y=i/N|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}});return `${x1-x0+1} × ${y1-y0+1}`},
+ rmax=m=>Math.max(...[...m].map((v,i)=>v?R[i]:0)).toFixed(2),diff=(a,b)=>{let ad=0,kp=0,rm=0;for(let i=0;i<N*N;i++){if(b[i]&&!a[i])ad++;else if(a[i]&&b[i])kp++;else if(a[i]&&!b[i])rm++}return `${ad} / ${kp} / ${rm}`};
+document.getElementById('stateRows').innerHTML=[['A',M.E],['B',M.A],['C',M.B]].map(([k,p])=>`<tr><td>${k}</td><td class="n">${cnt(M[k])}</td><td class="n">${bbox(M[k])}</td><td class="n">${rmax(M[k])} cells ≈ ${Math.round(rmax(M[k])*130)} ms</td><td class="n">${diff(p,M[k])}</td></tr>`).join('');
+
+// timeline table
+const ev=[["2.37","1","First ghost cells at centre, stray burst appears at r ≈ 9"],["2.83","1","Last strays vanish at r ≈ 12.7"],["2.43","1","First lime flash. Morph ∅→A begins"],["2.83–3.20","1","Frozen frames (stall)"],["3.43","1","A settled, all grey (40 cells)"],["4.30","1","Ghost pre-roll for B"],["4.80","1","First lime. Morph A→B"],["6.13","1","B settled (last ghost gone 6.47)"],["6.83","1","Ghost pre-roll for C"],["7.07 / 7.30","1","Centre seed flash, then main wave B→C"],["8.97","1","C almost settled"],["9.00–9.10","1","Exit: uniform drop to ghost, then gone"],["12.80","2","First cell, screen-centre glyph over ghost field"],["13.60","2","A built, still flashing"],["13.60–14.67","2","Frozen frames (stall)"],["14.80","2","Snaps to settled grey A. Screen fades ≈15.3"],["17.10","3","First lime. Morph ∅→A, stray burst at r ≈ 7.6–10"],["17.57","3","Last strays vanish at r ≈ 13.5"],["18.17","3","A settled (∅→A = 1.07 s)"],["19.10","3","Ghost pre-roll for B"],["19.57","3","First lime. Morph A→B"],["20.70–20.77","3","Screen fade removes it mid-settle"]];
+document.getElementById('tRows').innerHTML=ev.map(e=>`<tr><td class="n">${e[0]} s</td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join('');
+
+// strips
+fetch('manifest.json').then(r=>r.json()).then(mf=>{const titles={i1c1:'Iteration 1 · ∅ → A (stall between 2.80 and 3.23 s)',i1c2:'Iteration 1 · A → B',i1c3:'Iteration 1 · B → C, then exit',i2:'Iteration 2 · ∅ → A over the field',i3c1:'Iteration 3 · ∅ → A',i3c2:'Iteration 3 · A → B, cut by screen fade'};
+ document.getElementById('strips').innerHTML=Object.keys(titles).map(k=>`<h3>${titles[k]}</h3><div class="strip">${mf[k].map(([f,n,t])=>`<figure><img src="img/${String(f).replace(/[^\w.]/g,'')}" alt="frame ${+n}" loading="lazy"><figcaption>f${+n} · ${(+t).toFixed(2)} s</figcaption></figure>`).join('')}</div>`).join('')}).catch(()=>{document.getElementById('strips').textContent='Frame strips failed to load.'});
+
+// envelope chart
+const gb=[-5,-5,-5,-5,-5,-5,-5,8,108.8,169.8,186,171.5,147.9,126.8,98.5,84,52.6,41.5,29,16.2,4.5,-5,-8.4,-11,-12,-12.4,-13,-13,-13.8,-14,-14,-14];
+const lum=[31.9,31.9,32.1,32.2,32.5,36.8,48.7,67.6,115,143.4,153.7,150.7,144.6,138.6,131.4,126.2,121.7,119,116.4,113.6,110.4,108.7,107.8,107.5,107,106.9,106.6,106.6,106.5,106.3,106.3,106.3];
+const env=document.getElementById('env');
+function drawEnv(){const W=env.clientWidth,H=env.clientHeight,l=44,r=12,t=14,b=34,x=ms=>l+(ms+300)/(1100)*(W-l-r),y=v=>t+(1-(v+.1)/1.2)*(H-t-b),nG=v=>(v+14)/200,nL=v=>(v-31.9)/121.8,mGn=v=>(v+15)/266,mLn=v=>(v-31.3)/119;
+ const ms=gb.map((_,i)=>(i-8)*33.3),pk=2*33.3;
+ const model=[];for(let m=-300;m<=800;m+=10){const f=pk;let c=m<f-500?OFF:m<f-400?mix(OFF,G,(m-(f-500))/100):G;c=flashCol(c,m,f);model.push([m,c])}
+ const mG=model.map(([m,c])=>[x(m),y(mGn(c[1]-c[2]))]),mL=model.map(([m,c])=>[x(m),y(mLn(c[3]?(c[0]+c[1]+c[2])/3:31.3))]);
+ const path=a=>'M'+a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L');
+ let s='';for(const v of [0,.5,1]){s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${v}</text>`}
+ for(const m of (W<520?[0,300,600]:[-200,0,200,400,600]))s+=`<text x="${x(m)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${m>0?'+':''}${m} ms</text>`;
+ s+=`<path d="${path(mL)}" fill="none" stroke="#8b8c9c" stroke-width="2"/><path d="${path(mG)}" fill="none" stroke="#9cc800" stroke-width="2"/>`;
+ s+=ms.map((m,i)=>`<circle cx="${x(m)}" cy="${y(nL(lum[i]))}" r="3" fill="#8b8c9c"/><circle cx="${x(m)}" cy="${y(nG(gb[i]))}" r="3" fill="#9cc800"/>`).join('');
+ s+=`<text x="${x(140)}" y="${y(.95)}" font-size="12" fill="#7fa300">G−B (lime-ness)</text><text x="${x(470)}" y="${y(.72)}" font-size="12" fill="currentColor" opacity=".75">luminance</text>`;
+ env.innerHTML=s}
+const ro=new ResizeObserver(drawEnv);ro.observe(env);
+
+// params
+const pj=document.getElementById('pj'),cp=document.getElementById('cp');pj.textContent=JSON.stringify({...P,masks:S},null,2).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g,'[$1, $2]');
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(pj.textContent).then(()=>{cp.textContent='Copied'},()=>{cp.textContent='Copy failed'});
+}
+</script>
+</body>
+</html>
