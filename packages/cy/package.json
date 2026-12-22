@@ -7,6 +7,10 @@
     "url": "git+https://github.com/makethisright/cy-design-system.git",
     "directory": "packages/cy"
   },
+  "theme": {
+    "id": "cy",
+    "wordmark": "cy"
+  },
   "types": "components/index.d.ts",
   "files": ["components", "tokens.css", "tokens.json"],
   "peerDependencies": {
