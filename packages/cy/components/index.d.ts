@@ -89,6 +89,15 @@ export interface GlyphLoaderProps {
   className?: string;
 }
 
+/** 3×3 grid loader: cells grow into place one by one, flash together, then switch off in the same order. role=status. */
+export interface GridLoaderProps {
+  /** Caption; default "Syncing". Pass "" to hide (then give the surrounding region an accessible name). */
+  label?: string;
+  /** Cell size in px; default 10. The gap is 0.4 of it, so the default grid is 38px square. */
+  cell?: number;
+  className?: string;
+}
+
 /** One turn in a conversation. Assistant name is marked in brand-text; user turns sit in a surface box. */
 export interface MessageProps {
   role?: 'user' | 'assistant';

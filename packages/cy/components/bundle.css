@@ -132,6 +132,19 @@
   text-transform: uppercase; color: var(--ink-muted);
 }
 
+/* ---------- GridLoader ---------- */
+.cy-grid { display: inline-flex; align-items: center; gap: var(--space-3); }
+.cy-grid__cells { display: grid; flex: none; grid-template-columns: repeat(3, var(--cell)); gap: calc(var(--cell) * 0.4); }
+.cy-grid__cell { position: relative; height: var(--cell); }
+.cy-grid__cell::before, .cy-grid__cell::after { content: ""; position: absolute; inset: 0; background: var(--accent-text); }
+.cy-grid__cell::before { opacity: 0.12; transform-origin: top; }
+.cy-grid__cell::after { transform-origin: 50% 150%; }
+@media (prefers-reduced-motion: no-preference) { .cy-grid__cell { opacity: 0; } }
+.cy-grid__label {
+  font-family: var(--font-mono); font-size: 11px; line-height: 16px; letter-spacing: 0.4em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+
 /* ---------- Conversation: Message ---------- */
 .cy-msg { display: flex; flex-direction: column; gap: var(--space-2); max-width: 720px; }
 .cy-msg__head {

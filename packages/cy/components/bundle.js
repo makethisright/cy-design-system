@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"},{"name":"Prose"},{"name":"Heading"},{"name":"PageHead"},{"name":"Notice"},{"name":"Table"},{"name":"ParamList"},{"name":"Figure"},{"name":"Sidenote"},{"name":"Pager"},{"name":"NavTree"},{"name":"PageToc"},{"name":"EdgeRail"},{"name":"SiteFoot"},{"name":"TextMark"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"GridLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"},{"name":"Prose"},{"name":"Heading"},{"name":"PageHead"},{"name":"Notice"},{"name":"Table"},{"name":"ParamList"},{"name":"Figure"},{"name":"Sidenote"},{"name":"Pager"},{"name":"NavTree"},{"name":"PageToc"},{"name":"EdgeRail"},{"name":"SiteFoot"},{"name":"TextMark"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -224,6 +224,44 @@
       h('canvas', { ref: ref, className: 'cy-glyph__canvas', 'aria-hidden': 'true', style: { width: size + 'px', height: size + 'px' } }));
   }
 
+  /* ---------- GridLoader ---------- */
+  var GR = { cells: 9, rise: 200, fade: 50, hold: 200, clear: 50, blank: 350, dim: 0.57 };
+  function GridLoader(props) {
+    var label = props.label === undefined ? 'Syncing' : props.label;
+    var ref = React.useRef(null);
+    React.useEffect(function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var full = GR.cells * GR.rise;
+      var total = full + GR.hold + (GR.cells - 1) * GR.clear + GR.blank;
+      var running = [];
+      function play(cell, pseudo, frames) {
+        running.push(cell.animate(frames, { duration: total, iterations: Infinity, pseudoElement: pseudo }));
+      }
+      Array.prototype.forEach.call(ref.current.children, function (cell, k) {
+        var start = k * GR.rise / total, land = (k + 1) * GR.rise / total, off = (full + GR.hold + k * GR.clear) / total;
+        play(cell, null, [
+          { offset: 0, opacity: 0, easing: 'step-end' }, { offset: start, opacity: 1, easing: 'step-end' },
+          { offset: off, opacity: 0 }, { offset: 1, opacity: 0 }]);
+        // The ghost shrinks as the fill's top edge passes over it, so the two never overlap.
+        play(cell, '::before', [
+          { offset: 0, transform: 'none' }, { offset: start + (land - start) / 3, transform: 'none' },
+          { offset: land, transform: 'scaleY(0)' }, { offset: 1, transform: 'scaleY(0)' }]);
+        play(cell, '::after', [
+          { offset: 0, transform: 'scaleY(0)' }, { offset: start, transform: 'scaleY(0)' },
+          { offset: land, transform: 'none' }, { offset: 1, transform: 'none' }]);
+        play(cell, '::after', [
+          { offset: 0, opacity: 0 }, { offset: start, opacity: 0 },
+          { offset: start + GR.fade / total, opacity: GR.dim }, { offset: full / total, opacity: GR.dim },
+          { offset: full / total, opacity: 1 }, { offset: 1, opacity: 1 }]);
+      });
+      return function () { running.forEach(function (a) { a.cancel(); }); };
+    }, []);
+    var cells = [];
+    for (var i = 0; i < GR.cells; i++) cells.push(h('span', { key: i, className: 'cy-grid__cell' }));
+    return h('div', { className: cx('cy-grid', props.className), role: 'status', 'aria-live': 'polite' },
+      h('span', { ref: ref, className: 'cy-grid__cells', 'aria-hidden': 'true', style: { '--cell': (props.cell || 10) + 'px' } }, cells),
+      label ? h('span', { className: 'cy-grid__label' }, label) : null);
+  }
 
   /* ---------- Conversation ---------- */
   function Message(props) {
@@ -851,5 +889,5 @@
     return h('pre', { className: cx('cy-textmark', props.className), role: 'img', 'aria-label': props.label }, st[0]);
   }
 
-  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug, Prose: Prose, Heading: Heading, PageHead: PageHead, Notice: Notice, Table: Table, ParamList: ParamList, Figure: Figure, Sidenote: Sidenote, Pager: Pager, NavTree: NavTree, PageToc: PageToc, EdgeRail: EdgeRail, SiteFoot: SiteFoot, TextMark: TextMark };
+  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, GridLoader: GridLoader,Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug, Prose: Prose, Heading: Heading, PageHead: PageHead, Notice: Notice, Table: Table, ParamList: ParamList, Figure: Figure, Sidenote: Sidenote, Pager: Pager, NavTree: NavTree, PageToc: PageToc, EdgeRail: EdgeRail, SiteFoot: SiteFoot, TextMark: TextMark };
 })();
