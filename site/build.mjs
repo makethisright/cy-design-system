@@ -133,6 +133,20 @@ const logos = Object.fromEntries(
 
 const toggle = (param, value, label) => h("button", { type: "button", className: "cy-btn cy-btn--s", "data-param": param, "data-value": value }, label);
 
+function minifiedSize(path) {
+  let text = read(path).replace(/\/\*[\s\S]*?\*\//g, "");
+  if (path.endsWith(".js")) text = text.replace(/(^|[^:\\])\/\/.*/gm, "$1");
+  text = text.replace(/\s+/g, " ").replace(/\s*([{}():;,=<>!&|?+\-*/[\]])\s*/g, "$1").replace(/;}/g, "}").trim();
+  const bytes = Buffer.byteLength(text, "utf8");
+  return bytes < 1024 ? `~${bytes} B` : `~${(bytes / 1024).toFixed(1)} KB`;
+}
+
+const footerAssets = [
+  { label: "tokens.css", value: minifiedSize("packages/cy/tokens.css") },
+  { label: "bundle.css", value: minifiedSize("packages/cy/components/bundle.css") },
+  { label: "bundle.js", value: minifiedSize("packages/cy/components/bundle.js") },
+];
+
 pages.forEach((page, i) => {
   const isPackage = page.group === "Packages";
   const siblings = pages.filter((p) => p.group === page.group);
@@ -171,7 +185,7 @@ pages.forEach((page, i) => {
     h(Cy.SiteFoot, { mark: h("div", { id: "footmark", "data-page": page.title }) },
       h(Cy.SequenceLog, {
         tag: `${page.group} / ${page.title}`,
-        lines: [{ label: "tokens.css" }, { label: "bundle.css" }, { label: "bundle.js" }, { label: "Page", value: `${String(i + 1).padStart(2, "0")} / ${pages.length}` }],
+        lines: [...footerAssets, { label: "Page", value: `${String(i + 1).padStart(2, "0")} / ${pages.length}` }],
       }),
       ...themes.filter((t) => t.claim).map((t) => h("div", { key: t.id, "data-brand-only": t.id }, h("p", null, `${t.claim}.`)))));
 
