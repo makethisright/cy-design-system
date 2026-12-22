@@ -19,6 +19,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 for (const [from, to] of [
   ["packages/cy/tokens.css", "cy/tokens.css"],
+  ["packages/cy/assets/mark.svg", "cy/mark.svg"],
   ["packages/cy/components/bundle.css", "cy/bundle.css"],
   ["packages/cy/components/bundle.js", "cy/bundle.js"],
   ["packages/cy-theme-cyberacme/theme.css", "cy-theme-cyberacme/theme.css"],
@@ -27,7 +28,6 @@ for (const [from, to] of [
   ["packages/cy-theme-cyberacme/fonts", "cy-theme-cyberacme/fonts"],
   ["node_modules/react/umd/react.production.min.js", "react.js"],
   ["node_modules/react-dom/umd/react-dom.production.min.js", "react-dom.js"],
-  ["site/cy.svg", "cy.svg"],
   ["site/preview.js", "preview.js"],
   ["site/site.css", "site.css"],
   ["site/site.js", "site.js"],
@@ -96,7 +96,8 @@ const groups = ["Packages", ...GROUPS].map((label) => ({
   label,
   items: pages.filter((p) => p.group === label).map((p) => ({ label: p.title, href: p.href })),
 }));
-const logo = read("packages/cy-theme-cyberacme/assets/mark.svg").replace("<svg ", '<svg class="site-logo cyberacme-only" aria-hidden="true" ');
+const logo = (path, cls) => read(path).replace("<svg ", `<svg class="site-logo ${cls}" aria-hidden="true" `);
+const logos = logo("packages/cy/assets/mark.svg", "cy-only") + logo("packages/cy-theme-cyberacme/assets/mark.svg", "cyberacme-only");
 
 const toggle = (param, value, label) => h("button", { type: "button", className: "cy-btn cy-btn--s", "data-param": param, "data-value": value }, label);
 
@@ -109,7 +110,7 @@ pages.forEach((page, i) => {
   const body = h("body", { className: "cy-page" },
     h("header", { className: "cy-topbar" },
       h("a", { className: "cy-topbar__name", href: "index.html" },
-        h("span", { style: { display: "contents" }, ...html(logo) }),
+        h("span", { style: { display: "contents" }, ...html(logos) }),
         h("span", { className: "cyberacme-only" }, "CyAc"), h("span", { className: "cy-only" }, "cy")),
       h("a", { className: "cy-topbar__contents", href: "#contents" }, "Contents"),
       h("a", { href: "https://github.com/makethisright/cy-design-system" }, "GitHub"),
