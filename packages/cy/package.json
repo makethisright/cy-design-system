@@ -10,6 +10,7 @@
   "theme": {
     "id": "cy",
     "wordmark": "cy",
+    "claim": "Last known good",
     "mark": "assets/mark.svg"
   },
   "types": "components/index.d.ts",

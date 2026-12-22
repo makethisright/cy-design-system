@@ -6,7 +6,7 @@ function update() {
   for (const b of buttons) b.setAttribute("aria-pressed", settings[b.dataset.param] === b.dataset.value);
   footmark.render(React.createElement(Cy.TextMark, settings.theme === "cyberacme"
     ? { src: "cy-theme-cyberacme/mark.svg", label: "CyAc", phrases: ["Everything runs on CyberAcme", "Or nothing runs at all", slot.dataset.page] }
-    : { src: "cy/mark.svg", label: "cy", phrases: ["cy design system", slot.dataset.page] }));
+    : { src: "cy/mark.svg", label: "cy", phrases: ["Last known good", slot.dataset.page] }));
 }
 
 for (const b of buttons) {
