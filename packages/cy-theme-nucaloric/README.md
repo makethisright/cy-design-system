@@ -30,7 +30,7 @@ Load `theme.css` after cy's tokens:
 
 This is a non-commercial fan homage to Bungie's *Marathon*. NuCaloric Agricultural is a fictional corporation from that game. No rights to the source material are claimed. Not affiliated with or endorsed by Bungie.
 
-It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.svg`) is an original geometric monogram drawn for this theme.
+It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.svg`) was redrawn by hand for this theme, after the faction's.
 
 ## Claim
 

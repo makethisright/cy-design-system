@@ -64,8 +64,8 @@ const themeManifest = JSON.stringify(themes.map(({ id, wordmark, claim, mark, di
   mark: mark ? `${dir}/mark.svg` : "cy/mark.svg",
 })));
 
-const document = (title, head, body) => `<!doctype html>
-<html lang="en">
+const document = (title, head, body, lockedTheme = null) => `<!doctype html>
+<html lang="en"${lockedTheme ? ` data-brand-lock="${lockedTheme}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -118,6 +118,7 @@ const packages = themes.map((t) => ({
   ...readme(`packages/${t.dir}/README.md`),
   group: "Packages",
   href: t.id === "cy" ? "index.html" : `${t.dir}.html`,
+  lockedTheme: t.id === "cy" ? null : t.id,
 }));
 const pages = [...packages, ...GROUPS.flatMap((group) => components.filter((c) => c.group === group))];
 const missing = components.filter((c) => !pages.includes(c));
@@ -162,7 +163,7 @@ pages.forEach((page, i) => {
       h("a", { className: "cy-topbar__contents", href: "#contents" }, "Contents"),
       h("a", { href: "https://github.com/makethisright/cy-design-system" }, "GitHub"),
       h("div", { className: "cy-topbar__end" },
-        h("div", { className: "site-toggle", role: "group", "aria-label": "Theme" }, ...themes.map((t) => toggle("theme", t.id, t.wordmark))),
+        page.lockedTheme ? null : h("div", { className: "site-toggle", role: "group", "aria-label": "Theme" }, ...themes.map((t) => toggle("theme", t.id, t.wordmark))),
         h("div", { className: "site-toggle", role: "group", "aria-label": "Mode" }, toggle("mode", "dark", "Dark"), toggle("mode", "light", "Light")))),
     h("div", { className: "cy-railhost cy-railhost--docs" },
       h(Cy.EdgeRail, { name: page.title, index: place, count: siblings.length }),
@@ -191,6 +192,6 @@ pages.forEach((page, i) => {
 
   writeFileSync(
     new URL(page.href, out),
-    document(`${page.title} · cy design system`, `<link rel="stylesheet" href="site.css">\n<script src="site.js" defer></script>`, renderToStaticMarkup(body)),
+    document(`${page.title} · cy design system`, `<link rel="stylesheet" href="site.css">\n<script src="site.js" defer></script>`, renderToStaticMarkup(body), page.lockedTheme),
   );
 });

@@ -4,7 +4,7 @@ const footmark = ReactDOM.createRoot(slot);
 
 function update() {
   for (const b of buttons) b.setAttribute("aria-pressed", settings[b.dataset.param] === b.dataset.value);
-  const t = (window.CY_THEMES || []).find((x) => x.id === settings.theme) || { id: "cy", wordmark: "cy", claim: null, mark: "cy/mark.svg" };
+  const t = (window.CY_THEMES || []).find((x) => x.id === document.documentElement.dataset.brand) || { id: "cy", wordmark: "cy", claim: null, mark: "cy/mark.svg" };
   const phrases = t.claim ? [t.claim, slot.dataset.page] : ["cy design system", slot.dataset.page];
   footmark.render(React.createElement(Cy.TextMark, { src: t.mark, label: t.wordmark, phrases }));
 }
