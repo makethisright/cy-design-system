@@ -1,4 +1,4 @@
-Stacked heavy horizontal rules: a section divider and framing device. With `notch` (default) the middle third of each bar drops by half a pitch, so the stack reads as a break in a signal.
+Stacked heavy horizontal rules: a section divider and framing device. When `notch` is true (default), the middle third of each bar is offset downward by half a pitch.
 
 **Consumer provides:** optional `bars` (default 3), `thickness` (px, default 8), `gap` (px, default 6), `notch` (default true). Stretches to its container's width; colour follows `ink`.
 

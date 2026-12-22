@@ -2,7 +2,7 @@ Frames content with four plus-shaped registration marks at its corners, instead 
 
 **Consumer provides:** `children`; optional `inset` (padding between marks and content, default `space-6`).
 
-- Use around a single focal element: a hero numeral, an illustration, a key readout. The marks say "this is the subject" without adding a border.
+- Use around a single focal element (a large numeral, illustration, or key readout) to frame it without a full border.
 - Marks are 12px with `stroke-rule` (2px) arms in `ink`.
 - Decorative only; the marks are `aria-hidden`.
 

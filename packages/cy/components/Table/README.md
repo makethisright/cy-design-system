@@ -7,4 +7,4 @@ Reference table: hairline rows, mono column labels, no zebra stripes.
 - Wide tables scroll sideways in their own box.
 - A bare `<table>` in `Prose` gets the same look.
 
-Don't: use it for parameters with sentence-long descriptions. That is `ParamList`.
+Don't: use it for parameters with sentence-long descriptions (use `ParamList`).

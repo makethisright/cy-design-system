@@ -1,6 +1,6 @@
 # cy
 
-React components and neutral tokens: greys, one blue accent, system fonts, square corners. It has no brand of its own. A theme sets the colours and faces, for example [cy-theme-cyberacme](../cy-theme-cyberacme).
+React components and neutral design tokens (greys, one blue accent, system fonts, square corners). Themes override colours and typefaces, as in [cy-theme-cyberacme](../cy-theme-cyberacme).
 
 ## Use
 
@@ -20,8 +20,8 @@ The components are on `window.Cy`, their classes start with `cy-`, and the types
 
 | Role | Token | Use |
 | --- | --- | --- |
-| Ground | `bg`, `surface`, `surface-raised` | Three flat steps. Never more. |
-| Lines | `hairline`, `line-strong` | Hairline for decoration, line-strong for anything interactive (≥3:1). |
+| Ground | `bg`, `surface`, `surface-raised` | Three flat background levels. |
+| Lines | `hairline`, `line-strong` | Hairline for dividers; line-strong for interactive borders (≥3:1). |
 | Text | `ink`, `ink-muted` | Both ≥4.5:1 on all three grounds in both themes. |
 | Accent | `accent`, `accent-text`, `accent-edge` | Primary action, active state, selection. `accent-edge` is the border of an accent fill. |
 | On accent | `on-accent`, `on-accent-muted`, `on-accent-alert` | Text on accent fills. |
@@ -34,16 +34,16 @@ The components are on `window.Cy`, their classes start with `cy-`, and the types
 
 `*-text` tokens are for text on grounds; the plain ones are fills.
 
-A theme redefines any of these, plus `font-heading`, `font-display`, `font-sans` and `font-mono`. It has to set every colour in both the dark and the light block, or a region that switches theme mixes its colours with cy's. `font-display` should be a monospace with a 0.6em advance, like the default, so widths stay the same.
+A theme may redefine any of these tokens plus `font-heading`, `font-display`, `font-sans` and `font-mono`. Themes must define every colour in both the dark and light blocks, or regions that switch theme fall back to cy's colours. `font-display` should be a monospace font with a 0.6em advance so widths remain consistent.
 
 ## Rules
 
-- **One primary per view.** The accent means "this, now". A documentation page uses it in three places: the title block, the current page in the navigation, and the link to the next page.
-- **Hard corners.** Everything is `radius-0` unless the component's README allows rounding and names the token. Allowed today: `radius-pill` on status dots, the capsule `Loader`, `Thinking`'s mini pills and the ring marks of `EdgeRail` and `SiteFoot`; `radius-1` on `Checkbox`. To allow it somewhere new, change that README and this list together.
-- **Lines, not shadows.** Depth comes from `surface` steps and `hairline` rules. No drop shadows, blur or glass.
-- **State is never colour alone.** Pair it with a word (`ALERT`, `CAUTION`) or a glyph.
-- **Type.** The heading face sets page and section headings. Display is caps, for posters, big numerals, tabs, buttons and the titles of `Panel`, `Modal` and `Slug`. Sans is for anything longer than a line. Mono is for markings: labels, codes, units, numbers that must align. 11px is the minimum size. Interface text is 14/20; reading text is 16/26 and stops at `measure`.
-- **Headings.** No numbers in front of them.
+- **One primary per view.** Reserve the accent colour for the main action or active item. Documentation pages use it in three places: the title block, the current navigation item, and the next-page link.
+- **Square corners.** Use `radius-0` unless a component's README specifies a radius token. Current exceptions: `radius-pill` on status dots, `Loader`, `Thinking` indicators, and the ring marks in `EdgeRail` and `SiteFoot`; `radius-1` on `Checkbox`. Update both the component README and this list when adding an exception.
+- **No shadows.** Separate layers with `surface` levels and `hairline` borders. Do not use drop shadows, blur, or translucency.
+- **Do not rely on colour alone.** Pair state colours with a label (`ALERT`, `CAUTION`) or a glyph.
+- **Type.** Use `font-heading` for page and section headings. Use `font-display` (uppercase) for posters, large numerals, tabs, buttons, and `Panel`, `Modal`, and `Slug` titles. Use `font-sans` for text longer than one line. Use `font-mono` for labels, codes, units, and aligned numbers. Keep text at least 11px. Interface text is 14/20; reading text is 16/26 with a maximum width of `measure`.
+- **Headings.** Do not prefix headings with numbers.
 - **Numbers.** Zero-pad to fixed width (`07`, `0412.88`, `00:14:32`).
 - **Layout.** 12 columns, `space-6` gutters, `space-12` page margin on desktop, spacing on a 4px base.
 - **Strokes.** `stroke-hair` for rules, `stroke-rule` for marks and focus, `stroke-heavy` for the leading edge of an active row.
@@ -102,7 +102,7 @@ Reading, for documentation pages and articles:
 - **PageToc**: the page's sections as a ruler.
 - **EdgeRail**: decorative strip that encodes the page's name and place.
 - **SiteFoot**: boot-screen footer, always dark.
-- **TextMark**: an SVG drawn in characters that spell your phrases.
+- **TextMark**: renders an SVG silhouette filled with repeated text.
 
 Still missing: toast, toggle, radio, an icon set, a chart palette, motion tokens.
 

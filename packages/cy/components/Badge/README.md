@@ -3,7 +3,7 @@ Short status marking in mono caps. Tones map to the signal colours, and every no
 **Consumer provides:** `tone`, optional `dot`, optional text (`children`). Without text, alert/caution/info tones print `ALERT`, `CAUTION`, `INFO`.
 
 - **neutral**: outlined, for metadata (`REV.2`, `BETA`).
-- **accent**: accent fill, for the one "new / live / selected" thing.
+- **accent**: accent fill, for the active, live, or highlighted item.
 - **alert**, **caution**, **info**: fills of the same name with `on-signal` text.
 - `dot` adds a status dot, mainly for live/online states.
 

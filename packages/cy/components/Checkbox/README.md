@@ -7,4 +7,4 @@ Square checkbox with a label and optional hint. Checked fills `accent` with an `
 - `indeterminate` shows a bar for "some children selected" in a tree or list header.
 - The label is clickable; focus draws the `focus` ring around the box only.
 
-Don't: use a checkbox for an immediate on/off setting that applies instantly (that wants a toggle), or write labels as questions.
+Don't: use a checkbox for a setting that takes effect immediately (use a toggle instead), or write labels as questions.

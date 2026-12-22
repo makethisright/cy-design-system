@@ -4,9 +4,9 @@
 var h = React.createElement, C = window.Cy;
 ReactDOM.createRoot(document.getElementById('root')).render(
   h('div', { style: { display: 'grid', gap: '12px', padding: '24px', background: 'var(--bg)' } },
-    h(C.Notice, null, 'An aside the reader can skip.'),
-    h(C.Notice, { tone: 'info' }, 'Context that helps, such as a version or a related page.'),
-    h(C.Notice, { tone: 'caution' }, 'Something that will surprise you if you miss it.'),
-    h(C.Notice, { tone: 'alert' }, 'This is broken, or will break what you have.'),
-    h(C.Notice, { tone: 'hazard' }, 'Data loss, and no undo.')));
+    h(C.Notice, null, 'Optional supplementary information.'),
+    h(C.Notice, { tone: 'info' }, 'Supporting context, such as a version requirement or related page.'),
+    h(C.Notice, { tone: 'caution' }, 'Behaviour or edge cases to watch out for.'),
+    h(C.Notice, { tone: 'alert' }, 'Errors or breaking changes.'),
+    h(C.Notice, { tone: 'hazard' }, 'Irreversible action or data loss.')));
 </script>

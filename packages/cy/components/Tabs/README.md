@@ -4,6 +4,6 @@ Horizontal tab list in display caps with zero-padded mono indexes; the selected 
 
 - Keyboard: ←/→ move and select, Home/End jump. Only the selected tab is in the tab order.
 - Indexes (`01`, `02`…) are on by default; turn them off with `indexed={false}` in tight spaces.
-- 2–6 tabs. More than that is navigation, not tabs.
+- Use 2–6 tabs. For more sections, use a navigation component.
 
 Don't: use accent fills for the selected tab, or mix icon-only and text tabs.

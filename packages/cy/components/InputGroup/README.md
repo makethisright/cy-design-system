@@ -2,7 +2,7 @@ Joins inputs, addons, buttons and menus edge to edge into one control. Also expo
 
 **Consumer provides:** `children`: any mix of `Cy.Input`, `Cy.Addon`, `Button`, `Menu`; optional `label` (accessible name for the group).
 
-- Borders overlap by one hairline so the group reads as one frame; the focused input lifts above its neighbours so its focus border is whole.
+- Adjacent borders overlap by 1px so the group forms one frame; the focused input raises its `z-index` so its focus ring is not clipped.
 - `Addon` is mono caps on `surface-raised`: units, protocols, currency (`HTTPS://`, `CR`, `MS`).
 - Inputs inside a group have no visible label, so give each one an `aria-label` or label the group.
 - Common combos: search input + button; addon + input + unit addon; menu + input (scope picker).

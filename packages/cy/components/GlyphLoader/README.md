@@ -15,13 +15,13 @@ Pixel-glyph loader: a 17×17 cell glyph that morphs from mask to mask, one ring 
 
 ## Authoring masks: leave negative space
 
-A mask reads as a glyph only if the empty space carries the shape. Density is not the issue: a 17×17 mask can fill 30% of its cells and still work. What matters is where the empty cells sit.
+Leave open negative space inside the bounding box. Fill density up to ~30% works as long as the empty cells remain connected to the outside.
 
-- **Open, not enclosed.** At most ~15% of the empty cells inside the mask's bounding box may be sealed off from the outside. Every other empty cell needs a 4-connected path to the edge. Pictorial masks (a face, an outline with a filled interior) land at 20–50% and read as clip art.
+- **Open interiors.** Keep at most ~15% of empty cells inside the bounding box enclosed; give the remaining empty cells a 4-connected path to the outer edge. Outlined figurative shapes typically enclose 20–50% of empty cells.
 - **Deep channels.** Empty channels from the edge should reach at least half the glyph's radius toward the centre. The two larger default glyphs reach 9–10 cells.
 - **Dense spine, sparse limbs.** Mass belongs in a vertical spine through the centre column (alternating `###` and `#.#` rows). Limbs are one cell wide, run straight or diagonal, and never form 2×2 solid blocks.
 - **Mirror-symmetric**, centred on cell (8, 8), and **growing**: each mask's farthest cell should sit farther out than the previous mask's, so every morph pushes the wave further.
-- No outlines around regions, no recognisable pictures. The glyph is a signal, not an illustration.
+- Avoid closed outlines and figurative shapes.
 
 | Glyph | Cells | Bounding box | Farthest cell | Enclosed empty | Deepest channel |
 | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,6 @@ A mask reads as a glyph only if the empty space carries the shape. Density is no
 | 2 · Array | 53 | 13 × 16 | 8.0 | 2% | 9 |
 | 3 · Burst | 86 | 17 × 17 | 11.3 | 2% | 10 |
 
-Don't: colour a glyph by state, run it next to the capsule `Loader`, put it on an `AccentGround` (the flash disappears), or use it for waits under ~1s. A wait that short never gets past the first mask.
+Don't: colour a glyph by state, run it next to `Loader`, put it on an `AccentGround` (the accent flash is invisible), or use it for waits under ~1s (shorter waits finish before the first morph).
 
 The motion was measured from a reference loader; the teardown is in `cy-theme-cyberacme/reference/glyph-teardown`.
