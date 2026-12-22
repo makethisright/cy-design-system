@@ -1,0 +1,20 @@
+{
+  "name": "@makethisright/cy-theme-nucaloric",
+  "version": "0.1.0",
+  "description": "NuCaloric theme for cy, a non-commercial fan homage to Bungie's Marathon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makethisright/cy-design-system.git",
+    "directory": "packages/cy-theme-nucaloric"
+  },
+  "theme": {
+    "id": "nucaloric",
+    "wordmark": "NuCal",
+    "claim": "Essentially. Everywhere",
+    "mark": "assets/mark.svg"
+  },
+  "files": ["assets/mark.svg", "fonts", "theme.css", "tokens.css", "tokens.json"],
+  "peerDependencies": {
+    "@makethisright/cy": "^0.1.0"
+  }
+}

@@ -10,7 +10,9 @@ function applyTheme(change) {
   Object.assign(settings, change);
   document.documentElement.dataset.theme = settings.mode;
   document.documentElement.dataset.brand = settings.theme;
-  document.getElementById("cyberacme").disabled = settings.theme !== "cyberacme";
+  for (const link of document.querySelectorAll("link[data-brand-sheet]")) {
+    link.disabled = link.dataset.brandSheet !== settings.theme;
+  }
   localStorage.setItem("cy-site", JSON.stringify({ theme: settings.theme, mode: settings.mode }));
 }
 applyTheme();
