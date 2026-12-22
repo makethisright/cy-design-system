@@ -10,7 +10,7 @@
   "theme": {
     "id": "cy",
     "wordmark": "cy",
-    "claim": "Last known good",
+    "claim": "Escape will page on-call",
     "mark": "assets/mark.svg"
   },
   "types": "components/index.d.ts",

@@ -141,7 +141,7 @@ pages.forEach((page, i) => {
         lines: [{ label: "tokens.css" }, { label: "bundle.css" }, { label: "bundle.js" }, { label: "Page", value: `${String(i + 1).padStart(2, "0")} / ${pages.length}` }],
       }),
       h("div", { className: "cyberacme-only" }, h("p", null, "Everything runs on CyberAcme."), h("p", null, "Or nothing runs at all.")),
-      h("div", { className: "cy-only" }, h("p", null, "Last known good."))));
+      h("div", { className: "cy-only" }, h("p", null, "Escape will page on-call."))));
 
   writeFileSync(
     new URL(page.href, out),
