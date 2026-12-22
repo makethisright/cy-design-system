@@ -1,0 +1,10 @@
+/* CyberAcme for cy. Load after @makethisright/cy/tokens.css. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("./tokens.css");
+
+@font-face {
+  font-family: ModeNine;
+  src: url("./fonts/ModeNine.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}

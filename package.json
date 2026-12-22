@@ -1,0 +1,9 @@
+{
+  "name": "cy-design-system",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "tokens": "node scripts/tokens.mjs"
+  }
+}

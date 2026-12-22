@@ -1,9 +1,0 @@
-<!-- @dsCard group="Decoration" height=220 -->
-<div id="root"></div>
-<script>
-var h = React.createElement, C = window.CyAc;
-ReactDOM.createRoot(document.getElementById('root')).render(
-  h('div', { style: { display: 'flex', gap: '48px', padding: '24px', background: 'var(--bg)' } },
-    h(C.Registration, null, h('div', { style: { fontFamily: 'var(--font-display)', fontSize: '96px', lineHeight: '96px', color: 'var(--ink)' } }, '07')),
-    h(C.Registration, null, h(C.Readout, { label: 'Integrity', value: '073', unit: '%', delta: '-4' }))));
-</script>

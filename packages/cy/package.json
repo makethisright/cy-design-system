@@ -1,0 +1,16 @@
+{
+  "name": "@makethisright/cy",
+  "version": "0.1.0",
+  "description": "cy design system: components and neutral tokens",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makethisright/cy-design-system.git",
+    "directory": "packages/cy"
+  },
+  "types": "components/index.d.ts",
+  "files": ["components", "tokens.css", "tokens.json"],
+  "peerDependencies": {
+    "react": "^18",
+    "react-dom": "^18"
+  }
+}

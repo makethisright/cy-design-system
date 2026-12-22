@@ -1,0 +1,13 @@
+<!-- @dsCard group="Actions" height=120 subtitle="primary · secondary · ghost · danger · disabled" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', padding: '24px', background: 'var(--bg)' } },
+    h(C.Button, { variant: 'primary', code: 'F1' }, 'Deploy'),
+    h(C.Button, null, 'Inspect'),
+    h(C.Button, { variant: 'ghost' }, 'Skip'),
+    h(C.Button, { variant: 'danger' }, 'Purge cache'),
+    h(C.Button, { disabled: true }, 'Locked'),
+    h(C.Button, { size: 's' }, 'Small')));
+</script>

@@ -1,0 +1,14 @@
+{
+  "name": "@makethisright/cy-theme-cyberacme",
+  "version": "0.1.0",
+  "description": "CyberAcme theme for cy, a non-commercial fan homage to Bungie's Marathon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makethisright/cy-design-system.git",
+    "directory": "packages/cy-theme-cyberacme"
+  },
+  "files": ["fonts", "theme.css", "tokens.css", "tokens.json"],
+  "peerDependencies": {
+    "@makethisright/cy": "^0.1.0"
+  }
+}
