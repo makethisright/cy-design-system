@@ -1,0 +1,16 @@
+<!-- @dsCard group="Inputs" height=260 subtitle="with checkbox + action · without checkbox · error" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px', maxWidth: '640px', background: 'var(--bg)' } },
+    h(C.ComboInput, { label: 'Search', code: 'Logs', checkbox: 'Exact', actionLabel: 'Search', placeholder: 'status:failed job:deploy',
+      options: [{ value: 'all', label: 'All jobs' }, { value: 'deploy', label: 'Deploy' }, { value: 'build', label: 'Build' }],
+      defaultValue: { option: 'deploy', checked: true } }),
+    h(C.ComboInput, { label: 'Transfer', placeholder: '0000.00',
+      options: [{ value: 'cr', label: 'Credits', code: 'CR' }, { value: 'pt', label: 'Points', code: 'PT' }],
+      defaultValue: { option: 'cr', text: '0250.00' } }),
+    h(C.ComboInput, { label: 'Command', checkbox: 'Dry run', placeholder: 'restart', error: 'Target is offline.',
+      options: [{ value: 'relay', label: 'Relay 01' }, { value: 'relay2', label: 'Relay 02' }],
+      defaultValue: { option: 'relay2', text: 'restart', checked: false } })));
+</script>

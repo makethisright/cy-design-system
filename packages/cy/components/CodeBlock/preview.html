@@ -1,0 +1,16 @@
+<!-- @dsCard group="Conversation" height=260 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+var code = [
+  '// restore deps keyed on the moved lockfile',
+  'const key = `deps-${hash("packages/app/package-lock.json")}`;',
+  'const hit = await cache.restore(key, { timeout: 30 });',
+  'if (!hit) {',
+  '  await run("npm ci --prefer-offline");',
+  '}'
+].join('\n');
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.CodeBlock, { language: 'ts', filename: 'ci/restore.ts', code: code, highlightLines: [2] })));
+</script>

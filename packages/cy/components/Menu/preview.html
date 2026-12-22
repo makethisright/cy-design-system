@@ -1,0 +1,15 @@
+<!-- @dsCard group="Actions" height=260 subtitle="picker (open) · action menu" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', gap: '24px', alignItems: 'flex-start', padding: '24px', background: 'var(--bg)' } },
+    h(C.Menu, { value: 'sec-04', defaultOpen: true, items: [
+      { value: 'sec-02', label: 'Sector 02', code: 'UPPER' },
+      { value: 'sec-04', label: 'Sector 04', code: 'LOWER' },
+      { value: 'sec-07', label: 'Sector 07', code: 'SEALED', disabled: true }] }),
+    h('div', { style: { marginLeft: '200px' } },
+      h(C.Menu, { label: 'Actions', items: [
+        { value: 'dup', label: 'Duplicate', code: '⌘D' }, { value: 'export', label: 'Export log' },
+        { divider: true }, { value: 'del', label: 'Delete run', danger: true }] }))));
+</script>

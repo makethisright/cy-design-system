@@ -1,0 +1,14 @@
+<!-- @dsCard group="Decoration" height=200 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', maxWidth: '360px', background: 'var(--bg)' } },
+    h(C.SequenceLog, { tag: 'Boot', footer: 'Sync 2 of 3 complete', lines: [
+      { label: 'Uplink handshake' },
+      { label: 'Mounting archive', status: null },
+      { label: 'Volume 01', sub: true }, { label: 'Volume 02', sub: true },
+      { label: 'Volume 03', sub: true, status: 'fail' },
+      { label: 'Integrity check', value: '098%' },
+      { label: 'Relay standby', status: 'wait' }] })));
+</script>

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Data" height=120 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', gap: '32px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Readout, { label: 'Balance', value: '0412.88', unit: 'cr', delta: '+12.40' }),
+    h(C.Readout, { label: 'Window', value: '00:14:32' }),
+    h(C.Readout, { label: 'Integrity', value: '073', unit: '%', delta: '-4' })));
+</script>
