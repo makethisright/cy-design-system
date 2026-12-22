@@ -61,6 +61,7 @@ Each folder in `components/` has a README with usage rules and a preview.
 - **Readout**: tabular mono numbers with label, unit and ▲/▼ delta.
 - **Loader**: three stepping capsules plus a tracked caption.
 - **GlyphLoader**: 17×17 pixel glyph that morphs between masks with an outward wave; for longer waits and splash states.
+- **GridLoader**: 3×3 grid; cells grow in one by one, flash together, switch off in order.
 - **Menu**: button-triggered dropdown or single-choice picker; items in sans, shortcut codes in mono.
 - **InputGroup** (+ `Input`, `Addon`): inputs, addons, buttons and menus joined edge to edge.
 - **Checkbox**: 16px square, `radius-1`, accent fill when checked.
