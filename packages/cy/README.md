@@ -30,19 +30,20 @@ The components are on `window.Cy`, their classes start with `cy-`, and the types
 | Info | `info`, `info-text` | Info, links, second chart series. |
 | On signal | `on-signal` | Text on alert, caution and info fills. |
 | Focus | `focus` | 2px ring, 2px offset. |
-| Identity | `brand-text` | The assistant's name in `Message`. |
+| Identity | `brand-text` | The assistant's name in `Message`, list markers, `EdgeRail`, `SiteFoot`, `TextMark`. |
 
 `*-text` tokens are for text on grounds; the plain ones are fills.
 
-A theme redefines any of these, plus `font-display`, `font-sans` and `font-mono`. It has to set every colour in both the dark and the light block, or a region that switches theme mixes its colours with cy's. `font-display` should be a monospace with a 0.6em advance, like the default, so widths stay the same.
+A theme redefines any of these, plus `font-heading`, `font-display`, `font-sans` and `font-mono`. It has to set every colour in both the dark and the light block, or a region that switches theme mixes its colours with cy's. `font-display` should be a monospace with a 0.6em advance, like the default, so widths stay the same.
 
 ## Rules
 
-- **One primary per view.** The accent means "this, now".
-- **Hard corners.** Everything is `radius-0` unless the component's README allows rounding and names the token. Allowed today: `radius-pill` on status dots, the capsule `Loader` and `Thinking`'s mini pills; `radius-1` on `Checkbox`. To allow it somewhere new, change that README and this list together.
+- **One primary per view.** The accent means "this, now". A documentation page uses it in three places: the title block, the current page in the navigation, and the link to the next page.
+- **Hard corners.** Everything is `radius-0` unless the component's README allows rounding and names the token. Allowed today: `radius-pill` on status dots, the capsule `Loader`, `Thinking`'s mini pills and the ring marks of `EdgeRail` and `SiteFoot`; `radius-1` on `Checkbox`. To allow it somewhere new, change that README and this list together.
 - **Lines, not shadows.** Depth comes from `surface` steps and `hairline` rules. No drop shadows, blur or glass.
 - **State is never colour alone.** Pair it with a word (`ALERT`, `CAUTION`) or a glyph.
-- **Type.** Display is caps, for headings, tabs and buttons. Sans is for anything longer than a line. Mono is for markings: labels, codes, units, numbers that must align. 11px is the minimum size.
+- **Type.** The heading face sets page and section headings. Display is caps, for posters, big numerals, tabs, buttons and the titles of `Panel`, `Modal` and `Slug`. Sans is for anything longer than a line. Mono is for markings: labels, codes, units, numbers that must align. 11px is the minimum size. Interface text is 14/20; reading text is 16/26 and stops at `measure`.
+- **Headings.** No numbers in front of them.
 - **Numbers.** Zero-pad to fixed width (`07`, `0412.88`, `00:14:32`).
 - **Layout.** 12 columns, `space-6` gutters, `space-12` page margin on desktop, spacing on a 4px base.
 - **Strokes.** `stroke-hair` for rules, `stroke-rule` for marks and focus, `stroke-heavy` for the leading edge of an active row.
@@ -85,4 +86,55 @@ Conversation:
 - **CodeBlock**: language marking, filename, copy, line numbers, four-colour highlighting.
 - **Composer**: auto-growing chat textarea with tool slot, key hint and Send/Stop.
 
-Still missing: table, toast, toggle, radio, an icon set, a chart palette, motion tokens.
+Reading, for documentation pages and articles:
+
+- **Prose**: styles plain HTML, so rendered markdown needs no classes.
+- **Heading**: `h2` or `h3` with a permalink on hover.
+- **PageHead**: breadcrumbs, title, lead and metadata, optionally on the accent.
+- **Notice**: note, info, caution, alert or hazard aside.
+- **Table**: reference table with mono column labels.
+- **ParamList**: parameters with type, default and description.
+- **Figure**: bracketed frame with a caption.
+- **Sidenote**: marker and note, in the margin when there is one.
+- **Pager**: previous and next page.
+- **NavTree**: site navigation in groups.
+- **PageToc**: the page's sections as a ruler.
+- **EdgeRail**: decorative strip that encodes the page's name and place.
+- **SiteFoot**: boot-screen footer, always dark.
+- **TextMark**: an SVG drawn in characters that spell your phrases.
+
+Still missing: toast, toggle, radio, an icon set, a chart palette, motion tokens.
+
+## Page layouts
+
+Plain classes. Put `cy-page` on the body or a wrapper for the reading size, link focus and selection colour.
+
+A documentation page has navigation, text and an optional `PageToc`:
+
+```html
+<header class="cy-topbar">
+  <a class="cy-topbar__name" href="/">Name</a>
+  <a class="cy-topbar__contents" href="#contents">Contents</a>  <!-- phones only -->
+  <a href="/docs" aria-current="true">Docs</a>
+  <div class="cy-topbar__end">…</div>
+</header>
+<div class="cy-railhost cy-railhost--docs">
+  <!-- EdgeRail -->
+  <div class="cy-layout-docs">
+    <!-- NavTree id="contents" -->
+    <main><!-- PageHead, Prose, Pager --></main>
+    <!-- PageToc -->
+  </div>
+</div>
+<!-- SiteFoot -->
+```
+
+An article has one 600px column with room for sidenotes:
+
+```html
+<div class="cy-hero cy-accent-ground"><!-- PageHead size="article", TickStrip --></div>
+<div class="cy-railhost">
+  <!-- EdgeRail -->
+  <div class="cy-layout-article"><!-- Prose as="article", Pager --></div>
+</div>
+```

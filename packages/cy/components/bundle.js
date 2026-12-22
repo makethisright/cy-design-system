@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"},{"name":"Prose"},{"name":"Heading"},{"name":"PageHead"},{"name":"Notice"},{"name":"Table"},{"name":"ParamList"},{"name":"Figure"},{"name":"Sidenote"},{"name":"Pager"},{"name":"NavTree"},{"name":"PageToc"},{"name":"EdgeRail"},{"name":"SiteFoot"},{"name":"TextMark"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -694,5 +694,162 @@
       })) : null);
   }
 
-  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug };
+  /* ---------- Reading ---------- */
+  function Prose(props) {
+    return h(props.as || 'div', Object.assign({}, pick(props, ['as', 'className']), { className: cx('cy-prose', props.className) }));
+  }
+
+  /* Goes directly inside Prose, which sets its type. */
+  function Heading(props) {
+    return h('h' + (props.level || 2), { id: props.id },
+      props.id ? h('a', { className: 'cy-anchor', href: '#' + props.id, 'aria-label': 'Link to this section' }, '#') : null,
+      props.children);
+  }
+
+  function PageHead(props) {
+    var crumbs = props.crumbs || [], meta = props.meta || [];
+    return h('header', { className: cx('cy-pagehead', props.size === 'article' && 'cy-pagehead--article', props.accent && 'cy-accent-ground', props.className) },
+      crumbs.length ? h('ol', { className: 'cy-crumbs cy-mark' }, crumbs.map(function (c, i) {
+        return h('li', { key: i }, c.href ? h('a', { href: c.href }, c.label) : c.label);
+      })) : null,
+      h('h1', null, props.title),
+      props.lead ? h('p', { className: 'cy-pagehead__lead' }, props.lead) : null,
+      meta.length ? h('dl', { className: 'cy-pagehead__meta cy-mark' }, meta.map(function (m) {
+        return h('div', { key: m.label }, h('dt', null, m.label), h('dd', null, m.value));
+      })) : null);
+  }
+
+  var NOTICE_WORD = { note: 'Note', info: 'Info', caution: 'Caution', alert: 'Alert', hazard: 'Hazard' };
+  function Notice(props) {
+    var tone = props.tone || 'note';
+    return h('aside', { className: cx('cy-notice', tone !== 'note' && 'cy-notice--' + tone, props.className) },
+      h('p', { className: 'cy-mark' }, props.label || NOTICE_WORD[tone]),
+      h('div', { className: 'cy-notice__body' }, typeof props.children === 'string' ? h('p', null, props.children) : props.children));
+  }
+
+  function Table(props) {
+    var cols = props.columns;
+    return h('div', { className: cx('cy-tablewrap', props.className) },
+      h('table', { className: 'cy-table', 'aria-label': props.label },
+        h('thead', null, h('tr', null, cols.map(function (c) {
+          return h('th', { key: c.key, scope: 'col', style: c.width ? { width: c.width } : undefined }, c.label);
+        }))),
+        h('tbody', null, props.rows.map(function (row, i) {
+          return h('tr', { key: i }, cols.map(function (c, j) {
+            return h(j ? 'td' : 'th', { key: c.key, scope: j ? undefined : 'row', className: c.code ? 'cy-table__code' : undefined }, row[c.key]);
+          }));
+        }))));
+  }
+
+  function ParamList(props) {
+    return h('dl', { className: cx('cy-params', props.className) }, props.items.map(function (p) {
+      var mark = p.required ? 'Required' : p.default !== undefined ? 'Default: ' + p.default : null;
+      return h('div', { key: p.name },
+        h('dt', null, p.name, p.type ? h('small', null, p.type) : null),
+        h('dd', null, p.description, mark ? h('span', { className: 'cy-mark' }, mark) : null));
+    }));
+  }
+
+  function Figure(props) {
+    return h('figure', { className: cx('cy-figure', props.className) },
+      h('div', { className: 'cy-figure__frame' }, props.children),
+      props.caption ? h('figcaption', null, props.code ? h('span', { className: 'cy-mark' }, props.code) : null, h('span', null, props.caption)) : null);
+  }
+
+  /* The word joiner keeps the marker on the line of the word before it. */
+  function Sidenote(props) {
+    var id = props.id || 'note-' + props.n;
+    return h(React.Fragment, null, '\u2060',
+      h('a', { className: 'cy-noteref', href: '#' + id, 'aria-label': 'Note ' + props.n }, '[' + props.n + ']'),
+      h('span', { className: 'cy-sidenote', id: id }, h('span', { className: 'cy-mark' }, 'Note ' + props.n), props.children));
+  }
+
+  function Pager(props) {
+    function link(page, rel, word) {
+      return page ? h('a', { href: page.href, rel: rel }, h('span', { className: 'cy-mark' }, word), h('strong', null, page.label)) : null;
+    }
+    return h('nav', { className: cx('cy-pager', props.className), 'aria-label': props.label || 'Previous and next page' },
+      link(props.prev, 'prev', 'Previous'), link(props.next, 'next', 'Next'));
+  }
+
+  function NavTree(props) {
+    return h('nav', { id: props.id, className: cx('cy-navtree', props.className), 'aria-label': props.label || 'Contents' },
+      props.groups.map(function (g) {
+        return h('div', { key: g.label }, h('p', { className: 'cy-mark' }, g.label),
+          h('ul', null, g.items.map(function (it) {
+            return h('li', { key: it.href }, h('a', { href: it.href, 'aria-current': it.href === props.current ? 'page' : undefined }, it.label));
+          })));
+      }));
+  }
+
+  function PageToc(props) {
+    var label = props.label || 'On this page';
+    return h('nav', { className: cx('cy-toc', props.className), 'aria-label': label },
+      h('p', { className: 'cy-mark' }, label),
+      h('ul', null, props.items.map(function (it) {
+        return h('li', { key: it.href }, h('a', { href: it.href, className: it.sub ? 'cy-toc__sub' : undefined, 'aria-current': it.href === props.current ? 'true' : undefined }, it.label));
+      })));
+  }
+
+  function ring(key) { return h('span', { key: key, className: 'cy-ring' }); }
+
+  /* The bars spell the name, one row a letter: A is 00001, Z is 11010. The cells count up to index. */
+  function EdgeRail(props) {
+    var bars = [], cells = [], letters = props.name.toUpperCase().replace(/[^A-Z]/g, ''), rows = Math.ceil((props.count || 0) / 3);
+    for (var i = 0; i < letters.length; i++)
+      for (var bit = 0; bit < 5; bit++)
+        if (letters.charCodeAt(i) - 64 & 16 >> bit) bars.push(h('rect', { key: i + '-' + bit, x: bit * 7, y: i * 20, width: 4, height: 20 }));
+    for (var n = 0; n < props.count; n++) {
+      var x = n % 3 * 12, y = Math.floor(n / 3) * 12;
+      cells.push(n < props.index
+        ? h('rect', { key: n, x: x, y: y, width: 8, height: 8 })
+        : h('rect', { key: n, x: x + 0.5, y: y + 0.5, width: 7, height: 7, fill: 'none', stroke: 'currentColor' }));
+    }
+    function svg(H, content) { return h('svg', { width: 32, height: H, viewBox: '0 0 32 ' + H, fill: 'currentColor' }, content); }
+    return h('div', { className: cx('cy-rail', props.className), 'aria-hidden': 'true' },
+      ring(), h('span', { className: 'cy-rail__text' }, props.name),
+      svg(letters.length * 20, bars), rows ? svg(rows * 12 - 4, cells) : null, ring());
+  }
+
+  function SiteFoot(props) {
+    return h('footer', { className: cx('cy-foot', props.className), 'data-theme': 'dark' },
+      [0, 1, 2, 3].map(ring),
+      h('div', { className: 'cy-foot__mark' }, props.mark),
+      h('div', { className: 'cy-foot__log' }, props.children));
+  }
+
+  /* Types the phrases through the character cells an SVG covers. Cells it only touches get lighter characters. */
+  var TM_EDGE = ' .:;cox', TM_FULL = 0.8;
+  function textMark(img, cols, letters) {
+    /* A character is half as wide as it is tall. */
+    var rows = Math.round(cols / 2 * img.height / img.width), S = 8, k = 0, out = '';
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
+    cv.width = cols * S; cv.height = rows * S * 2;
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    var px = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var sum = 0;
+        for (var y = 0; y < S * 2; y++)
+          for (var x = 0; x < S; x++) sum += px[((r * S * 2 + y) * cv.width + c * S + x) * 4 + 3];
+        var cover = sum / (S * S * 2 * 255);
+        out += cover > TM_FULL ? letters[k++ % letters.length] : TM_EDGE[Math.min(6, Math.floor(cover / TM_FULL * 7))];
+      }
+      out += '\n';
+    }
+    return out;
+  }
+  function TextMark(props) {
+    var cols = props.columns || 52, letters = props.phrases.join('').toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+    var st = React.useState('');
+    React.useEffect(function () {
+      var img = new Image();
+      img.onload = function () { st[1](textMark(img, cols, letters)); };
+      img.src = props.src;
+      return function () { img.onload = null; };
+    }, [props.src, cols, letters]);
+    return h('pre', { className: cx('cy-textmark', props.className), role: 'img', 'aria-label': props.label }, st[0]);
+  }
+
+  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug, Prose: Prose, Heading: Heading, PageHead: PageHead, Notice: Notice, Table: Table, ParamList: ParamList, Figure: Figure, Sidenote: Sidenote, Pager: Pager, NavTree: NavTree, PageToc: PageToc, EdgeRail: EdgeRail, SiteFoot: SiteFoot, TextMark: TextMark };
 })();

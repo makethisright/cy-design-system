@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=190 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { width: '200px', padding: '24px', background: 'var(--bg)' } },
+    h(C.PageToc, { current: '#layout', items: [
+      { label: 'Scale', href: '#scale' }, { label: 'Layout', href: '#layout' },
+      { label: 'Grid', href: '#grid', sub: true }, { label: 'Margins', href: '#margins', sub: true }] })));
+</script>

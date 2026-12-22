@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=230 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.Figure, { code: 'FIG-01', caption: 'The seven spacing steps, 4 to 48 pixels, drawn at double size.' },
+      h('div', { role: 'img', 'aria-label': 'Seven bars of rising height', style: { display: 'flex', alignItems: 'flex-end', gap: '12px' } },
+        [8, 16, 24, 32, 48, 64, 96].map(function (size) { return h('div', { key: size, style: { width: '24px', height: size + 'px', background: 'var(--ink)' } }); })))));
+</script>

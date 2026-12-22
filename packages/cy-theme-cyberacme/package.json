@@ -7,7 +7,7 @@
     "url": "git+https://github.com/makethisright/cy-design-system.git",
     "directory": "packages/cy-theme-cyberacme"
   },
-  "files": ["fonts", "theme.css", "tokens.css", "tokens.json"],
+  "files": ["assets/mark.svg", "fonts", "theme.css", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "@makethisright/cy": "^0.1.0"
   }

@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=140 subtitle="level 2 · level 3, hover for the permalink" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px 48px', background: 'var(--bg)' } },
+    h(C.Prose, null,
+      h(C.Heading, { id: 'retries' }, 'Retries'),
+      h(C.Heading, { id: 'when-max-retries-runs-out', level: 3 }, 'When ', h('code', null, 'maxRetries'), ' runs out'))));
+</script>

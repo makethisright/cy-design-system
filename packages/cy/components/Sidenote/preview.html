@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=150 subtitle="outside an article" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.Prose, null,
+      h('p', null, 'The marker sits after the full stop.',
+        h(C.Sidenote, { n: 1 }, 'With no margin to sit in, the note goes under its sentence.')))));
+</script>

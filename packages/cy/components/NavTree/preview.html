@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=250 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { width: '224px', padding: '24px', background: 'var(--bg)' } },
+    h(C.NavTree, { current: '#spacing', groups: [
+      { label: 'Tokens', items: [{ label: 'Colour', href: '#colour' }, { label: 'Spacing', href: '#spacing' }] },
+      { label: 'Guides', items: [{ label: 'Theming', href: '#theming' }] }] })));
+</script>

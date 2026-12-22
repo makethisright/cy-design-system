@@ -288,3 +288,132 @@ export interface ModalProps {
   portal?: boolean;
   children?: React.ReactNode;
 }
+
+/** Styles plain HTML children: headings, lists, links, code, quotes, tables. Takes any HTML attribute, so rendered markdown can come in through dangerouslySetInnerHTML. */
+export interface ProseProps extends React.HTMLAttributes<HTMLElement> {
+  /** Element to render. Default 'div'. */
+  as?: 'div' | 'article' | 'section' | 'main';
+}
+
+/** Section heading, directly inside Prose. */
+export interface HeadingProps {
+  /** Default 2. */
+  level?: 2 | 3;
+  /** Anchor id. Adds a permalink that shows on hover and focus. */
+  id?: string;
+  children: React.ReactNode;
+}
+
+export interface PageLink { label: string; href: string; }
+
+/** Page title with breadcrumbs, lead and metadata. */
+export interface PageHeadProps {
+  title: string;
+  crumbs?: { label: string; href?: string }[];
+  /** One or two sentences under the title. */
+  lead?: React.ReactNode;
+  meta?: { label: string; value: React.ReactNode }[];
+  /** Set the block on the accent ground. */
+  accent?: boolean;
+  /** 'article' sets a larger title. Default 'docs'. */
+  size?: 'docs' | 'article';
+  className?: string;
+}
+
+/** Aside that interrupts the text. */
+export interface NoticeProps {
+  /** Sets the rule and the word together. Default 'note'. */
+  tone?: 'note' | 'info' | 'caution' | 'alert' | 'hazard';
+  /** Replaces the tone's word. */
+  label?: string;
+  /** One or two sentences. */
+  children: React.ReactNode;
+  className?: string;
+}
+
+export interface TableColumn { key: string; label: string; width?: string; /** Set the cells in mono. */ code?: boolean; }
+/** Reference table. The first column is the row header. */
+export interface TableProps {
+  columns: TableColumn[];
+  rows: Record<string, React.ReactNode>[];
+  /** Accessible name. */
+  label?: string;
+  className?: string;
+}
+
+export interface Param { name: string; type?: string; description: React.ReactNode; required?: boolean; default?: string; }
+/** Parameters, props or flags with a description each. */
+export interface ParamListProps { items: Param[]; className?: string; }
+
+/** Framed picture, diagram or example with a caption. */
+export interface FigureProps {
+  /** Marking before the caption, e.g. "FIG-01". */
+  code?: string;
+  caption?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+
+/** Note marker and its note, placed inline after the sentence it belongs to. */
+export interface SidenoteProps {
+  /** Number shown in the marker. */
+  n: number;
+  /** Default 'note-<n>'. */
+  id?: string;
+  /** Inline content only: the note sits inside a paragraph. */
+  children: React.ReactNode;
+}
+
+/** Previous and next page. */
+export interface PagerProps { prev?: PageLink; next?: PageLink; label?: string; className?: string; }
+
+/** Site navigation in labelled groups. */
+export interface NavTreeProps {
+  groups: { label: string; items: PageLink[] }[];
+  /** href of the current page. */
+  current?: string;
+  id?: string;
+  label?: string;
+  className?: string;
+}
+
+/** Sections of the current page. */
+export interface PageTocProps {
+  items: (PageLink & { /** Third-level heading. */ sub?: boolean })[];
+  /** href of the section in view. */
+  current?: string;
+  label?: string;
+  className?: string;
+}
+
+/** Decorative strip at the page edge: the name, the name as bars, and the page's place in its section. */
+export interface EdgeRailProps {
+  name: string;
+  /** This page's place, counted from 1. */
+  index?: number;
+  /** Pages in the section. Omit for no cells. */
+  count?: number;
+  className?: string;
+}
+
+/** Page footer in the style of a boot screen. Always dark. */
+export interface SiteFootProps {
+  /** Left half, usually a TextMark. */
+  mark?: React.ReactNode;
+  /** Right half: a SequenceLog and closing lines. */
+  children?: React.ReactNode;
+  className?: string;
+}
+
+/** An SVG drawn in characters, spelling out the phrases. */
+export interface TextMarkProps {
+  /** URL of the SVG, same origin or a data: URI. It needs a width and a height. Only its shape counts, not its colours. */
+  src: string;
+  /** Typed one after another through the shape, over and over. Letters and digits only; the rest is dropped. */
+  phrases: string[];
+  /** Accessible name. */
+  label: string;
+  /** Characters per line. Default 52. The number of lines follows from the SVG's proportions. */
+  columns?: number;
+  className?: string;
+}

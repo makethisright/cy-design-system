@@ -1,0 +1,11 @@
+<!-- @dsCard group="Reading" height=430 subtitle="one code per page" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', gap: '72px', padding: '24px', background: 'var(--bg)' } },
+    h(C.EdgeRail, { name: 'Button', index: 1, count: 17 }),
+    h(C.EdgeRail, { name: 'Badge', index: 9, count: 17 }),
+    h(C.EdgeRail, { name: 'Composer', index: 17, count: 17 }),
+    h(C.EdgeRail, { name: 'Changelog' })));
+</script>

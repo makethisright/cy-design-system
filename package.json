@@ -4,6 +4,12 @@
   "type": "module",
   "workspaces": ["packages/*"],
   "scripts": {
-    "tokens": "node scripts/tokens.mjs"
+    "tokens": "node scripts/tokens.mjs",
+    "site": "node site/build.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   }
 }

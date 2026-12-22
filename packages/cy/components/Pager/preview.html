@@ -1,0 +1,9 @@
+<!-- @dsCard group="Reading" height=200 subtitle="both · first page" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'grid', gap: '24px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Pager, { prev: { label: 'Colour', href: '#' }, next: { label: 'Type', href: '#' } }),
+    h(C.Pager, { next: { label: 'Colour', href: '#' } })));
+</script>

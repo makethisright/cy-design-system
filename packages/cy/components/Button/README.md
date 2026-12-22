@@ -1,4 +1,4 @@
-Triggers an action; label set in display caps (`heading-s`), hard corners, one primary per view.
+Triggers an action; label set in display caps (`display-s`), hard corners, one primary per view.
 
 **Consumer provides:** the label (`children`, 1–3 words, verb first), `onClick`, optional `variant`, `size` (`m`, `s`, or `xs` for status bars), `code`.
 
