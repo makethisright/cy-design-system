@@ -1,0 +1,10 @@
+<!-- @dsCard group="Reading" height=240 subtitle="required · default" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.ParamList, { items: [
+      { name: 'code', type: 'string', required: true, description: 'The source to show, as is. Long lines scroll sideways and never wrap.' },
+      { name: 'copyable', type: 'boolean', default: 'true', description: 'Shows the copy button, which confirms for 1.2 seconds.' }] })));
+</script>

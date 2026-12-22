@@ -1,0 +1,14 @@
+<!-- @dsCard group="Reading" height=480 subtitle="headings · lists · quotation" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px 48px', background: 'var(--bg)' } },
+    h(C.Prose, null,
+      h('h2', null, 'Section heading'),
+      h('p', null, 'Body text at 16 on 26, with a ', h('a', { href: '#' }, 'link'), ' and ', h('code', null, 'inline code'), '.'),
+      h('h3', null, 'Third level keeps ', h('code', null, 'camelCase'), ' readable'),
+      h('ul', null, h('li', null, 'An unordered item'), h('li', null, 'And another')),
+      h('ol', null, h('li', null, 'An ordered step'), h('li', null, 'The step after it')),
+      h('blockquote', null, 'A quotation from somewhere else, framed with the Panel brackets.'))));
+</script>

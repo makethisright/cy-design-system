@@ -16,7 +16,7 @@ Load `theme.css` after cy's tokens:
 <link rel="stylesheet" href="cy/components/bundle.css">
 ```
 
-`theme.css` pulls in this theme's `tokens.css`, the ModeNine font file, and Inter, DM Mono and Instrument Serif from Google Fonts. The theme fills cy's token names:
+`theme.css` pulls in this theme's `tokens.css` and the fonts, which are all in `fonts/`. Nothing loads from another host. Archivo, Inter and DM Mono are under the Open Font License (`fonts/OFL.txt`) and cover Latin and Latin extended. The theme fills cy's token names:
 
 | cy token | Here |
 | --- | --- |
@@ -26,15 +26,15 @@ Load `theme.css` after cy's tokens:
 | dark theme | Void |
 | light theme (`data-theme="light"`) | Paper |
 
-It also adds `brand`, `on-brand`, `cobalt`, `on-cobalt`, `cobalt-text` and `font-serif`, which cy doesn't have.
+It also adds `brand`, `on-brand`, `cobalt`, `on-cobalt` and `cobalt-text`, which cy doesn't have.
 
 ## Homage, not a brand
 
 This is a non-commercial fan homage to Bungie's *Marathon*. CyberAcme is a fictional company from that game. I claim no rights to the source material. Not affiliated with or endorsed by Bungie.
 
-It contains no game assets, logos, emblems or wordmarks, except the reference material: three loader masks traced from a screen capture (`assets/Reference`) and a frame-by-frame study of that loader (`reference/glyph-teardown`). No component uses either file set.
+It contains no game assets, logos, emblems or wordmarks, except the reference material: three loader masks traced from a screen capture (`assets/Reference`) and a frame-by-frame study of that loader (`reference/glyph-teardown`). No component uses either file set. The mark (`assets/mark.svg`) was drawn by hand for this theme, after the faction's.
 
-Most hex values are an interpretation of public commentary on the game's art direction; `brand` comes from the community codex site and `cobalt` was sampled from stills of the faction intro. The licensed typefaces are replaced with ModeNine, Inter and Google Fonts stand-ins (see Typography).
+Most hex values are an interpretation of public commentary on the game's art direction; `brand` was measured from a screenshot of a CyberAcme boot screen and `cobalt` was sampled from stills of the faction intro. The licensed typefaces are replaced with free stand-ins (see Typography).
 
 ## Lineage
 
@@ -50,7 +50,7 @@ What CyAc adds: the shipped game's UI drew wide criticism for information overlo
 
 ## Claim
 
-**Everything runs on CyberAcme. Or nothing runs at all.** The faction's own line, taken from its intro film, in two beats. It is the system's tagline: set in `label-tracked`, caps, centred or under the wordmark, one sentence per line, the second beat after a pause (a line break on static surfaces, a cut in motion). The first sentence may stand alone where space is short; the second never appears without the first. Don't paraphrase it, don't punctuate it with an exclamation mark, and use it at most once per surface.
+**Everything runs on CyberAcme. Or nothing runs at all.** The faction's own line, taken from its intro film, in two beats. It is the system's tagline: set in `label-tracked`, caps, centred or under the wordmark, one sentence per line, the second beat after a pause (a line break on static surfaces, a cut in motion). In `SiteFoot` it is in sentence case, as two lines under the log. The first sentence may stand alone where space is short; the second never appears without the first. Don't paraphrase it, don't punctuate it with an exclamation mark, and use it at most once per surface.
 
 ## Cues from the faction intro
 
@@ -69,9 +69,9 @@ Stills pulled from the CyberAcme faction intro (not stored in this system) set t
 
 On top of cy's:
 
-1. **Signal over surface.** Neutrals do 90% of the work. Acid is the primary accent and the only colour that means "this, now". If two things are acid, neither is. `brand` green is a quieter second green, never a signal.
+1. **Signal over surface.** Neutrals do 90% of the work. Acid is the primary accent and the only colour that means "this, now". In an interface, one thing per view is acid. A documentation page has three: the title block, the current page and the link to the next one. `brand` green is the other colour of the identity, never a signal.
 2. **Label everything.** A panel without a marking is unfinished.
-3. **Make weird cool, once.** One strange gesture per screen: a serif interruption, an oversized numeral, a dither field. Never all three.
+3. **Make weird cool, once.** One strange gesture per screen: an oversized numeral or a dither field, not both.
 
 ## Content fundamentals
 
@@ -89,7 +89,7 @@ Two themes: **Void** (default, pure black) and **Paper** (warm off-white, for do
 
 | Role | Token | Use |
 | --- | --- | --- |
-| Brand | `brand` / `on-brand` / `brand-text` | Secondary identity green: brand bars, splash accents, nav brand stripe. |
+| CyAc green | `brand` / `on-brand` / `brand-text` | The mark in the footer, edge rails, list markers, brand bars, splash accents. |
 | Acid | `accent` / `on-accent` / `accent-text` | Primary accent: hero blocks, primary action, active state, selection. |
 | Cobalt | `cobalt` / `on-cobalt` / `cobalt-text` | Rare exception, UESC-adjacent. At most one deliberate contrast moment per surface. |
 | Pulse | `alert` / `alert-text` | Destructive, hostile, error. |
@@ -97,8 +97,8 @@ Two themes: **Void** (default, pure black) and **Paper** (warm off-white, for do
 
 Rules:
 
-- **Acid first.** Acid (#c8ff1a) is the accent people should remember CyAc by. `brand` (#00ff41) is a secondary green for brand furniture, and `cobalt` appears only as a rare, deliberate exception.
-- **Brand vs acid.** `brand` says "this is CyAc" quietly; acid says "act here". Brand never marks state or fills a control; acid never appears in a logo or brand bar. Keep them apart: never adjacent, never in the same component. Their lightness is close, so they must be told apart by role and placement, not by eye.
+- **Acid first.** Acid (#c8ff1a) is the accent people should remember CyAc by. `brand` (#60cc5a) is a different green, for brand furniture. Every page should show both. `cobalt` appears only as a rare, deliberate exception.
+- **Brand vs acid.** `brand` says "this is CyAc"; acid says "act here". Brand never marks state or fills a control; acid never appears in a logo or brand bar. Keep them apart: never adjacent, never in the same component.
 - One signal hue per region. A card can be acid **or** pulse, not both.
 - On Paper, acid and `brand` are fills only. Lime or green text and strokes use `accent-text` / `brand-text`, and `accent-edge` borders acid fills in `ink`, because lime on off-white has no contrast.
 - On an acid ground everything is black ink: rules, type, marks. No second colour.
@@ -122,20 +122,32 @@ cy's `GlyphLoader` takes its timings from a frame-by-frame teardown of the sourc
 
 ## Typography
 
-Four voices, each with one job, plus the wordmark. Sizes come from cy; this theme sets the faces and adds the `wordmark` and `serif-accent` styles. The source's licensed faces are listed for reference.
+Four voices, each with one job, plus the wordmark. Sizes come from cy; this theme sets the faces and adds the `wordmark` style. The source's licensed faces are listed for reference.
 
 | Voice | CyAc face | Source slot (licensed) | Job |
 | --- | --- | --- | --- |
-| `display` | ModeNine | KH Interference | Display text and all headings: hero titles, big numerals, section heads, tabs, buttons. Caps. |
-| `serif` | Instrument Serif | IvyPresto Headline | Rare editorial interruption. |
+| `heading` | Archivo, 125% width, 600 | Shapiro | The heading face: page titles, section headings, headings in text. |
+| `display` | ModeNine | KH Interference | Special purposes: posters, splash screens, big numerals, tabs, buttons, and the titles of a few components (`Panel`, `Modal`, `Slug`). Caps. |
 | `sans` | Inter | (body, was Fraktion Mono) | All running text: descriptions, settings, help, long reads. Also the wordmark (Inter Bold, "CyAc"). |
 | `mono` | DM Mono | Fraktion Mono | Markings only: labels, codes, tracked captions, numeric readouts. |
 
-- **ModeNine is display only, and always caps.** Set `text-transform: uppercase` on every `display` use; never mixed or lower case. Never body; the smallest use is `heading-s` (13px). It is a freeware screen face derived from the BBC Micro font, single-weight: no fake bold, no negative tracking (pixel stems collide). The file ships as `fonts/ModeNine.ttf` with its original readme (`fonts/ModeNine-readme.txt`); the licence is "freely distributable" on condition that readme travels with the font, so keep the two together.
+- **Archivo sets the headings.** If it heads a page or a section, it is Archivo, not ModeNine.
+- **ModeNine is display only, and always caps.** Set `text-transform: uppercase` on every `display` use; never mixed or lower case. Never a page or section heading, never body; the smallest use is `display-s` (13px). It is a freeware screen face derived from the BBC Micro font, single-weight: no fake bold, no negative tracking (pixel stems collide). The file ships as `fonts/ModeNine.ttf` with its original readme (`fonts/ModeNine-readme.txt`); the licence is "freely distributable" on condition that readme travels with the font, so keep the two together.
 - **Inter carries reading and the name.** `body` and `body-s` are Inter 400; if it is more than one line, it is Inter. The `wordmark` style is Inter 700 at -0.04em, always "CyAc" in mixed case, and the design system's own header uses it.
 - `label-tracked` is the broadcast-caption variant: 0.4em tracking, one line, lots of black around it.
-- Never mix `display` and `serif` in the same block.
+- No serif.
 
-## Iconography
+## Mark and icons
 
-No marks yet. Until there is a drawn mark, the wordmark is "CyAc" set in the `wordmark` style (Inter Bold, mixed case, never caps, never ModeNine), in `ink` or `accent-text` on ground, or `on-accent` on an acid block; never in a state colour or cobalt. Icons, when added, should be geometric, built on a 24px grid with 2px strokes and square caps, monochrome in `ink` or the region's one signal colour.
+The mark is `assets/mark.svg`. It takes its colour from the text around it: `ink` in the top bar at 24px, in front of the wordmark, and `brand-text` in the footer. There it is drawn in characters by `TextMark`, with the claim as its phrases:
+
+```jsx
+<SiteFoot mark={<TextMark src="mark.svg" label="CyAc"
+  phrases={["Everything runs on CyberAcme", "Or nothing runs at all"]} />}>
+  <SequenceLog tag="Docs / Spacing" lines={lines} />
+  <p>Everything runs on CyberAcme.</p>
+  <p>Or nothing runs at all.</p>
+</SiteFoot>
+```
+
+The wordmark is "CyAc" set in the `wordmark` style (Inter Bold, mixed case, never caps, never ModeNine), in `ink` or `accent-text` on ground, or `on-accent` on an acid block; never in a state colour or cobalt. Icons, when added, should be geometric, built on a 24px grid with 2px strokes and square caps, monochrome in `ink` or the region's one signal colour.

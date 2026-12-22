@@ -1,0 +1,12 @@
+<!-- @dsCard group="Reading" height=370 subtitle="note · info · caution · alert · hazard" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'grid', gap: '12px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Notice, null, 'An aside the reader can skip.'),
+    h(C.Notice, { tone: 'info' }, 'Context that helps, such as a version or a related page.'),
+    h(C.Notice, { tone: 'caution' }, 'Something that will surprise you if you miss it.'),
+    h(C.Notice, { tone: 'alert' }, 'This is broken, or will break what you have.'),
+    h(C.Notice, { tone: 'hazard' }, 'Data loss, and no undo.')));
+</script>

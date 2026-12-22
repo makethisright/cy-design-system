@@ -1,0 +1,13 @@
+<!-- @dsCard group="Reading" height=230 -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.Table, { label: 'Reading text styles',
+      columns: [{ key: 'style', label: 'Style', width: '30%', code: true }, { key: 'size', label: 'Size / line', width: '25%', code: true }, { key: 'use', label: 'Use' }],
+      rows: [
+        { style: 'read', size: '16 / 26', use: 'Running text in Prose' },
+        { style: 'read-lead', size: '20 / 30', use: 'The lead under a page title' },
+        { style: 'title', size: '40 / 44', use: 'Page title' }] })));
+</script>

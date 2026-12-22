@@ -1,0 +1,14 @@
+body { margin: 0; }
+html[data-brand="cy"] .cyberacme-only, html[data-brand="cyberacme"] .cy-only { display: none; }
+
+.site-logo { width: 24px; height: 24px; }
+.site-toggle { display: flex; }
+.site-toggle .cy-btn + .cy-btn { margin-left: calc(-1 * var(--stroke-hair)); }
+.site-toggle .cy-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.site-subtitle { margin: 0 0 var(--space-2); text-transform: none; }
+iframe { display: block; width: 100%; border: 0; outline: var(--stroke-hair) solid var(--hairline); }
+
+@media (min-width: 761px) {
+  .cy-layout-docs > :is(.cy-navtree, .cy-toc) { position: sticky; top: var(--space-6); align-self: start; box-sizing: border-box; max-height: calc(100vh - var(--space-12)); overflow-y: auto; }
+}
