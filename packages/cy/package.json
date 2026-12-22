@@ -9,10 +9,11 @@
   },
   "theme": {
     "id": "cy",
-    "wordmark": "cy"
+    "wordmark": "cy",
+    "mark": "assets/mark.svg"
   },
   "types": "components/index.d.ts",
-  "files": ["components", "tokens.css", "tokens.json"],
+  "files": ["assets/mark.svg", "components", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "react": "^18",
     "react-dom": "^18"
