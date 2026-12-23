@@ -2,7 +2,7 @@
 
 The NuCaloric (NuCal) theme for [cy](../cy): colours, fonts and brand rules. Components, sizes and layout rules come from cy.
 
-NuCaloric is a consumer-packaging and clinical-utility direction: cool near-white and obsidian grounds, magenta primary accent, violet brand furniture, and vermilion alerts.
+NuCaloric is a consumer-packaging and clinical-utility direction: cool near-white and obsidian grounds, magenta brand and primary accent, clinical teal info, and vermilion alerts.
 
 ## Use
 
@@ -19,7 +19,7 @@ Load `theme.css` after cy's tokens:
 | cy token | Here |
 | --- | --- |
 | `accent` | NuCal Magenta, `#ff2e88` |
-| `brand` | NuCal Violet, `#b46eff` |
+| `brand` | NuCal Magenta, `#ff2e88` (`brand-text`: `#ff5ca3` dark / `#b30052` light) |
 | `alert` | Vermilion, `#ff4b3a` |
 | `caution` | Amber, `#f5a600` |
 | `info` | Clinical Teal, `#00d4c8` |
@@ -39,7 +39,7 @@ It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.
 ## Colour rules
 
 - **Magenta for action, vermilion for alert.** Because NuCaloric's primary accent is magenta (`#ff2e88`), `alert` shifts to vermilion red (`#ff4b3a`) so destructive states stay distinct from primary actions.
-- **Brand vs accent.** Use `brand` (`#b46eff`) for identity furniture (`SiteFoot`, `EdgeRail`, list markers, assistant name in `Message`). Use `accent` (`#ff2e88`) for hero blocks, primary actions, active states and selection. Do not use `brand` for state or control fills.
+- **Magenta for brand and action.** NuCaloric uses one signature hue (`#ff2e88`) for both identity (`brand`, `brand-text`: the mark, lockup, `SiteFoot`, `EdgeRail`, list markers, assistant name in `Message`) and primary actions (`accent`, `accent-text`). Keep `accent` sparse so brand furniture and primary controls do not compete.
 - **On accent.** Text and marks on magenta fills use `#0b0a0e` (`on-accent`, 5.64:1 contrast).
 - **One signal hue per region.** Do not mix magenta and vermilion in the same card or panel.
 
@@ -54,4 +54,4 @@ It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.
 
 ## Mark and wordmark
 
-The mark is `assets/mark.svg` and the combined wordmark lockup (`nu` with stacked `NuCaloric / Agricultural`) is `assets/lockup.svg`; both inherit `currentColor`. Use `ink` in the top bar at 24px, and `brand-text` in `SiteFoot` via `TextMark`. The short wordmark is `NuCal` in mixed case (Inter Bold, never uppercase).
+The mark is `assets/mark.svg` and the combined wordmark lockup (`nu` with stacked `NuCaloric / Agricultural`) is `assets/lockup.svg`; both inherit `currentColor`. Use `brand` / `brand-text` (NuCal Magenta) for branded placements (`SiteFoot` via `TextMark`, splash headers, lockups on neutral grounds) and `ink` in compact navigation bars at 24px. The short wordmark is `NuCal` in mixed case (Inter Bold, never uppercase).
