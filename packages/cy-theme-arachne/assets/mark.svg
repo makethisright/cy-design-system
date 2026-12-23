@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140" fill="currentColor">
+  <path d="M0,0H240V32H0Z"/>
+  <path d="M12,32H34V82L46,94L34,106V116L12,140Z"/>
+  <path d="M60,32H82V82L94,94L82,106V116L60,140Z"/>
+  <path d="M109,32H131V82L143,94L131,106V116L109,140Z"/>
+  <path d="M158,32H180V82L192,94L180,106V116L158,140Z"/>
+  <path d="M206,32H228V116L206,140V106L194,94L206,82Z"/>
+</svg>
