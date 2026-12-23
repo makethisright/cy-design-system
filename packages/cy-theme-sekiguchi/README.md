@@ -18,8 +18,8 @@ Load `theme.css` after cy's tokens:
 
 | cy token | Here |
 | --- | --- |
-| `accent` | SekGen Mint, `#95f6c1` |
-| `brand` | SekGen Mint, `#95f6c1` (`brand-text`: `#95f6c1` dark / `#0d6b3e` light) |
+| `accent` | SekGen Mint, `#95f6c1` (`accent-text`: `#95f6c1` dark / `#5c35b5` lavender on Silk) |
+| `brand` | SekGen Mint on Carbon (`#95f6c1`), inverted `ink` (`#0c120f`) on Silk |
 | `info` | SekGen Lavender, `#ab88fc` (secondary brand hue) |
 | `alert` | Crimson, `#f03e4d` |
 | `caution` | Amber, `#f5a600` |
@@ -39,7 +39,7 @@ It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.
 ## Colour rules
 
 - **Mint primary, lavender secondary.** Use `accent` (`#95f6c1`) for hero blocks, primary actions, active states and selection; use `info` (`#ab88fc`) for secondary brand moments, links and telemetry.
-- **Mint on Silk.** On light grounds (`data-theme="light"`), `#95f6c1` is for fills only. Use `accent-text` / `brand-text` (`#0d6b3e`) for text and strokes, and `accent-edge` (`ink`) to border mint fills.
+- **Mint on Silk.** On light grounds (`data-theme="light"`), `#95f6c1` is for fills only. Text and focus rings shift to SekGen lavender (`#5c35b5`), `brand` / `brand-text` invert to `ink` (`#0c120f`), and `accent-edge` (`ink`) borders mint fills.
 - **On accent.** Text and marks on mint fills use `#080b0a` (`on-accent`, 15.27:1 contrast).
 - **Inverted mark on neutral grounds.** The mark and lockup are normally set in `ink` (white on Carbon, black on Silk), or `on-accent` on mint fills, and `brand-text` in `SiteFoot` via `TextMark`.
 
