@@ -1,0 +1,14 @@
+<!-- @dsCard group="Containers" height=270 subtitle="filled · selected · empty crosshair" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
+    h(C.SlotGrid, { columns: 4, empty: 2, label: 'Archive index' },
+      h(C.Slot, { code: 'SEC-01', label: 'Icons', count: '27', tone: 'accent', selected: true, onClick: function () {} }, h(C.Icon, { name: 'grid', size: 24 })),
+      h(C.Slot, { code: 'SEC-02', label: 'Logs', count: '0/43', onClick: function () {} }, h(C.Icon, { name: 'terminal', size: 24 })),
+      h(C.Slot, { code: 'SEC-03', label: 'Keys', count: '×06', tone: 'info', onClick: function () {} }, h(C.Icon, { name: 'lock', size: 24 })),
+      h(C.Slot, { code: 'SEC-04', label: 'Hazards', count: '×02', tone: 'caution', onClick: function () {} }, h(C.Icon, { name: 'caution', size: 24 })),
+      h(C.Slot, { code: 'SEC-05', label: 'Files', count: '0/60', onClick: function () {} }, h(C.Icon, { name: 'folder', size: 24 })),
+      h(C.Slot, { code: 'SEC-06', label: 'Alerts', count: '×01', tone: 'alert', onClick: function () {} }, h(C.Icon, { name: 'alert', size: 24 })))));
+</script>

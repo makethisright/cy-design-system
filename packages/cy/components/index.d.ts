@@ -41,15 +41,25 @@ export interface TabsProps {
   label?: string;
 }
 
-/** Content container: surface ground, display title, mono marking code. */
+/** Content container: surface ground, display title, mono marking code. Pass bar or tone for the flush header-bar layout. */
 export interface PanelProps {
   title?: string;
-  /** Marking in the header's right corner, e.g. "SEC-04 / LOWER". */
+  /** Marking in the header's right corner (or in the header bar when bar/tone is set), e.g. "SEC-04 / LOWER". */
   code?: string;
-  /** Replace the box border with corner crop brackets. */
+  /** Replace the box border with corner crop brackets. Do not combine with bar or tone. */
   bracketed?: boolean;
   /** Accent leading edge: the one selected/active panel in a group. */
   active?: boolean;
+  /** Flush mono header bar and line-strong border. */
+  bar?: boolean;
+  /** Header-bar colour tone (implies bar). Non-neutral tones display a status word so colour is never used alone. */
+  tone?: 'neutral' | 'accent' | 'info' | 'caution' | 'alert';
+  /** Overrides the header-bar status word (defaults to OK / INFO / CAUTION / ALERT for non-neutral tones). */
+  status?: string;
+  /** Adds a close button (×) to the right of the header bar. */
+  onClose?: () => void;
+  /** Optional footer slot (e.g. compact action buttons) when using the header-bar layout. */
+  footer?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -359,6 +369,8 @@ export interface FigureProps {
   /** Marking before the caption, e.g. "FIG-01". */
   code?: string;
   caption?: React.ReactNode;
+  /** Optional single-hue media treatment: 'duotone' maps tones onto the theme's brand/accent hue; 'dither' adds an ordered 3px dot-matrix overlay. */
+  treatment?: 'duotone' | 'dither';
   children: React.ReactNode;
   className?: string;
 }
@@ -424,5 +436,107 @@ export interface TextMarkProps {
   label: string;
   /** Characters per line. Default 52. The number of lines follows from the SVG's proportions. */
   columns?: number;
+  className?: string;
+}
+
+export type IconName =
+  | 'arrow-right' | 'arrow-left' | 'arrow-up' | 'arrow-down'
+  | 'chevron-right' | 'chevron-down' | 'plus' | 'close' | 'check'
+  | 'search' | 'copy' | 'external' | 'folder' | 'grid' | 'layers'
+  | 'lock' | 'unlock' | 'settings' | 'eye' | 'clock' | 'shield'
+  | 'terminal' | 'trash' | 'alert' | 'caution' | 'info' | 'crosshair';
+export const ICONS: IconName[];
+/** Geometric 24×24 stroke icon with 45° chamfered corners and sharp status frames. */
+export interface IconProps {
+  name: IconName;
+  /** Rendered width and height in px. Default 16. */
+  size?: number;
+  /** Accessible name. Omit when decorative (sets aria-hidden). */
+  label?: string;
+  className?: string;
+}
+
+/** Square-cornered two-state switch (role=switch). */
+export interface ToggleProps {
+  label?: string;
+  code?: string;
+  hint?: string;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onChange?: (checked: boolean, event: React.MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+  /** Vertical tile mode with mono label above a solid indicator block. */
+  compact?: boolean;
+  onLabel?: string;
+  offLabel?: string;
+  id?: string;
+  className?: string;
+}
+
+export interface RadioOption { value: string; label: string; code?: string; hint?: string; disabled?: boolean; }
+/** Single-choice radio group in list or compact tile layout. */
+export interface RadioGroupProps {
+  options: RadioOption[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  label?: string;
+  code?: string;
+  hint?: string;
+  error?: string;
+  variant?: 'list' | 'tiles';
+  name?: string;
+  disabled?: boolean;
+  className?: string;
+}
+
+export interface MeterSegment { label: string; value: number; series?: 1 | 2 | 3 | 4; }
+/** Quantitative meter (role=meter): single horizontal bar, multi-series chart bar, or vertical column. */
+export interface MeterProps {
+  label?: string;
+  value?: number;
+  max?: number;
+  display?: string;
+  tone?: 'neutral' | 'accent' | 'info' | 'caution' | 'alert';
+  threshold?: number;
+  segments?: MeterSegment[];
+  orientation?: 'horizontal' | 'vertical';
+  /** Column height in px when orientation is 'vertical'. Default 120. */
+  height?: number;
+  className?: string;
+}
+
+/** Resource/category tile with top code bar, centered content, and bottom label/count. */
+export interface SlotProps {
+  label?: string;
+  code?: string;
+  count?: string | number;
+  tone?: 'neutral' | 'accent' | 'info' | 'caution' | 'alert';
+  selected?: boolean;
+  /** Render a bare + crosshair placeholder instead of a framed tile. */
+  empty?: boolean;
+  onClick?: () => void;
+  children?: React.ReactNode;
+  className?: string;
+}
+/** Grid of Slot tiles with optional trailing empty + crosshair placeholders. */
+export interface SlotGridProps {
+  columns?: number;
+  /** Minimum column width in px when columns is omitted. Default 128. */
+  minWidth?: number;
+  /** Number of trailing empty + crosshair slots. */
+  empty?: number;
+  label?: string;
+  children?: React.ReactNode;
+  className?: string;
+}
+
+export interface StepItem { id?: string; code?: string; label: string; meta?: string; status?: 'done' | 'active' | 'pending'; }
+/** Connected square-node progression track. */
+export interface StepperProps {
+  steps: StepItem[];
+  active?: number;
+  onSelect?: (index: number) => void;
+  label?: string;
   className?: string;
 }

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Inputs" height=220 subtitle="list · tiles" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '32px', padding: '24px', background: 'var(--bg)' } },
+    h(C.RadioGroup, {
+      label: 'Relay channel', code: 'REQ', defaultValue: 'primary',
+      options: [
+        { value: 'primary', label: 'Primary uplink', code: '01', hint: 'Lowest latency route.' },
+        { value: 'backup', label: 'Backup relay', code: '02', hint: 'Reroutes through Sector 04.' },
+        { value: 'local', label: 'Local loopback', code: '03', disabled: true }
+      ]
+    }),
+    h(C.RadioGroup, {
+      variant: 'tiles', label: 'Capture profile', defaultValue: 'tac',
+      options: [
+        { value: 'pws', label: 'PWS', code: '10HZ' },
+        { value: 'tac', label: 'TAC', code: '30HZ' },
+        { value: 'sys', label: 'SYS', code: '60HZ' }
+      ]
+    })));
+</script>

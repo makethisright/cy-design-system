@@ -19,6 +19,9 @@
   --stroke-hair: 1px;
   --stroke-rule: 2px;
   --stroke-heavy: 4px;
+  --motion-fast: 80ms;
+  --motion-base: 160ms;
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
 :root, [data-theme="dark"] {
@@ -46,6 +49,10 @@
   --info: #4fb3c8;
   --info-text: #6fc3d6;
   --on-signal: #111213;
+  --chart-1: var(--accent-text);
+  --chart-2: var(--info-text);
+  --chart-3: var(--caution-text);
+  --chart-4: var(--alert-text);
 }
 
 [data-theme="light"] {
@@ -73,4 +80,8 @@
   --info: #4fb3c8;
   --info-text: #0b6475;
   --on-signal: #111213;
+  --chart-1: var(--accent-text);
+  --chart-2: var(--info-text);
+  --chart-3: var(--caution-text);
+  --chart-4: var(--alert-text);
 }

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Inputs" height=190 subtitle="standard · compact tiles" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '32px', alignItems: 'flex-start', padding: '24px', background: 'var(--bg)' } },
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '16px' } },
+      h(C.Toggle, { label: 'Telemetry stream', code: 'CH-01', defaultChecked: true }),
+      h(C.Toggle, { label: 'Offline cache', hint: 'Retains snapshots locally when disconnected.' }),
+      h(C.Toggle, { label: 'Override lock', defaultChecked: true, disabled: true })),
+    h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+      h(C.Toggle, { compact: true, label: 'PWS', defaultChecked: true }),
+      h(C.Toggle, { compact: true, label: 'TAC', defaultChecked: true }),
+      h(C.Toggle, { compact: true, label: 'CRO' }),
+      h(C.Toggle, { compact: true, label: 'SYS', defaultChecked: true }),
+      h(C.Toggle, { compact: true, label: 'BNG', disabled: true }))));
+</script>
