@@ -1,0 +1,21 @@
+{
+  "name": "@makethisright/cy-theme-sekiguchi",
+  "version": "0.1.0",
+  "description": "Sekiguchi Genetics theme for cy, a non-commercial fan homage to Bungie's Marathon",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/makethisright/cy-design-system.git",
+    "directory": "packages/cy-theme-sekiguchi"
+  },
+  "theme": {
+    "id": "sekiguchi",
+    "wordmark": "SekGen",
+    "claim": "A new future, a new you",
+    "mark": "assets/mark.svg",
+    "lockup": "assets/lockup.svg"
+  },
+  "files": ["assets/mark.svg", "assets/lockup.svg", "fonts", "theme.css", "tokens.css", "tokens.json"],
+  "peerDependencies": {
+    "@makethisright/cy": "^0.1.0"
+  }
+}
