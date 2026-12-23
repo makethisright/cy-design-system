@@ -9,7 +9,7 @@ for (const name of readdirSync(packages)) {
   const dir = new URL(`${name}/`, packages);
   const t = JSON.parse(readFileSync(new URL("tokens.json", dir), "utf8"));
 
-  const sizes = [t.spacing, t.radius, t.stroke].flatMap((group) => group?.tokens ?? []);
+  const sizes = [t.spacing, t.radius, t.stroke, t.motion].flatMap((group) => group?.tokens ?? []);
   const shared = [
     ...Object.entries(t.type.families).map(([family, stack]) => `--font-${family}: ${stack};`),
     ...sizes.map((s) => `--${s.name}: ${s.value};`),

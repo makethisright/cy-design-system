@@ -1,10 +1,18 @@
-<!-- @dsCard group="Reading" height=230 -->
+<!-- @dsCard group="Reading" height=270 subtitle="default · duotone · dither" -->
 <div id="root"></div>
 <script>
 var h = React.createElement, C = window.Cy;
+function schematic() {
+  return h('svg', { viewBox: '0 0 180 100', width: '100%', role: 'img', 'aria-label': 'Geometric contour schematic', style: { display: 'block', background: '#111' } },
+    h('rect', { x: 0, y: 0, width: 180, height: 100, fill: '#181818' }),
+    h('rect', { x: 16, y: 20, width: 44, height: 60, fill: '#999' }),
+    h('rect', { x: 70, y: 12, width: 44, height: 68, fill: '#ddd' }),
+    h('polygon', { points: '124,80 164,80 164,28 124,52', fill: '#f2f2f2' }),
+    h('line', { x1: 0, y1: 80, x2: 180, y2: 80, stroke: '#fff', strokeWidth: 2 }));
+}
 ReactDOM.createRoot(document.getElementById('root')).render(
-  h('div', { style: { padding: '24px', background: 'var(--bg)' } },
-    h(C.Figure, { code: 'FIG-01', caption: 'The seven spacing steps, 4 to 48 pixels, drawn at double size.' },
-      h('div', { role: 'img', 'aria-label': 'Seven bars of rising height', style: { display: 'flex', alignItems: 'flex-end', gap: '12px' } },
-        [8, 16, 24, 32, 48, 64, 96].map(function (size) { return h('div', { key: size, style: { width: '24px', height: size + 'px', background: 'var(--ink)' } }); })))));
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '24px', padding: '24px', background: 'var(--bg)' } },
+    h(C.Figure, { code: 'FIG-01', caption: 'Default framing.' }, schematic()),
+    h(C.Figure, { code: 'FIG-02', treatment: 'duotone', caption: 'Duotone treatment.' }, schematic()),
+    h(C.Figure, { code: 'FIG-03', treatment: 'dither', caption: 'Ordered dither overlay.' }, schematic())));
 </script>

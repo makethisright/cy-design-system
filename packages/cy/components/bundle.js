@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"GridLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"},{"name":"Prose"},{"name":"Heading"},{"name":"PageHead"},{"name":"Notice"},{"name":"Table"},{"name":"ParamList"},{"name":"Figure"},{"name":"Sidenote"},{"name":"Pager"},{"name":"NavTree"},{"name":"PageToc"},{"name":"EdgeRail"},{"name":"SiteFoot"},{"name":"TextMark"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Cy","components":[{"name":"Button"},{"name":"Field"},{"name":"Tabs"},{"name":"Panel"},{"name":"Badge"},{"name":"Readout"},{"name":"Loader"},{"name":"GlyphLoader"},{"name":"GridLoader"},{"name":"Message"},{"name":"Thinking"},{"name":"ToolCall"},{"name":"CodeBlock"},{"name":"Composer"},{"name":"StatusBar"},{"name":"Menu"},{"name":"InputGroup"},{"name":"Checkbox"},{"name":"Select"},{"name":"ComboInput"},{"name":"Modal"},{"name":"AccentGround"},{"name":"RuleStack"},{"name":"Registration"},{"name":"TickStrip"},{"name":"SequenceLog"},{"name":"Slug"},{"name":"Prose"},{"name":"Heading"},{"name":"PageHead"},{"name":"Notice"},{"name":"Table"},{"name":"ParamList"},{"name":"Figure"},{"name":"Sidenote"},{"name":"Pager"},{"name":"NavTree"},{"name":"PageToc"},{"name":"EdgeRail"},{"name":"SiteFoot"},{"name":"TextMark"},{"name":"Icon"},{"name":"Toggle"},{"name":"RadioGroup"},{"name":"Meter"},{"name":"SlotGrid"},{"name":"Stepper"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -72,7 +72,21 @@
       }));
   }
 
+  var PANEL_TONE_WORD = { neutral: null, accent: 'OK', info: 'INFO', caution: 'CAUTION', alert: 'ALERT' };
   function Panel(props) {
+    if (props.bar || props.tone) {
+      var tone = props.tone || 'neutral';
+      var statusWord = props.status !== undefined ? props.status : (PANEL_TONE_WORD[tone] || (!props.code ? 'STATUS' : null));
+      return h('section', { className: cx('cy-panel', 'cy-panel--bar', tone !== 'neutral' && 'cy-panel--' + tone, props.active && 'cy-panel--active', props.className) },
+        h('header', { className: 'cy-panel__bar' },
+          statusWord ? h('span', { className: 'cy-panel__bar-word' }, statusWord) : null,
+          props.code ? h('span', { className: 'cy-panel__bar-code' }, props.code) : null,
+          props.onClose ? h('button', { type: 'button', className: 'cy-panel__close', 'aria-label': 'Close', onClick: props.onClose }, '×') : null),
+        h('div', { className: 'cy-panel__content' },
+          props.title ? h('h3', { className: 'cy-panel__title' }, props.title) : null,
+          h('div', { className: 'cy-panel__body' }, props.children),
+          props.footer ? h('div', { className: 'cy-panel__foot' }, props.footer) : null));
+    }
     return h('section', { className: cx('cy-panel', props.bracketed && 'cy-panel--bracketed', props.active && 'cy-panel--active', props.className) },
       (props.title || props.code) ? h('header', { className: 'cy-panel__head' },
         props.title ? h('h3', { className: 'cy-panel__title' }, props.title) : h('span'),
@@ -789,8 +803,10 @@
   }
 
   function Figure(props) {
-    return h('figure', { className: cx('cy-figure', props.className) },
-      h('div', { className: 'cy-figure__frame' }, props.children),
+    var t = props.treatment;
+    var media = (t === 'duotone' || t === 'dither') ? h('div', { className: 'cy-figure__media' }, props.children) : props.children;
+    return h('figure', { className: cx('cy-figure', (t === 'duotone' || t === 'dither') && 'cy-figure--duotone', t === 'dither' && 'cy-figure--dither', props.className) },
+      h('div', { className: 'cy-figure__frame' }, media),
       props.caption ? h('figcaption', null, props.code ? h('span', { className: 'cy-mark' }, props.code) : null, h('span', null, props.caption)) : null);
   }
 
@@ -889,5 +905,263 @@
     return h('pre', { className: cx('cy-textmark', props.className), role: 'img', 'aria-label': props.label }, st[0]);
   }
 
-  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, GridLoader: GridLoader,Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug, Prose: Prose, Heading: Heading, PageHead: PageHead, Notice: Notice, Table: Table, ParamList: ParamList, Figure: Figure, Sidenote: Sidenote, Pager: Pager, NavTree: NavTree, PageToc: PageToc, EdgeRail: EdgeRail, SiteFoot: SiteFoot, TextMark: TextMark };
+  /* ---------- Icon ---------- */
+  var ICON_PATHS = {
+    'arrow-right': 'M4 12H19M13 6L19 12L13 18',
+    'arrow-left': 'M20 12H5M11 6L5 12L11 18',
+    'arrow-up': 'M12 20V5M6 11L12 5L18 11',
+    'arrow-down': 'M12 4V19M6 13L12 19L18 13',
+    'chevron-right': 'M9 6L15 12L9 18',
+    'chevron-down': 'M6 9L12 15L18 9',
+    'plus': 'M12 5V19M5 12H19',
+    'close': 'M6 6L18 18M18 6L6 18',
+    'check': 'M4 12L9 17L20 6',
+    'search': 'M7 4H12L15 7V12L12 15H7L4 12V7ZM14 14L20 20',
+    'copy': 'M8 8H18L20 10V20H10L8 18ZM4 16V4H16',
+    'external': 'M11 5H5V19H19V13M14 4H20V10M20 4L11 13',
+    'folder': 'M3 6H9L11 8H21V18L19 20H3Z',
+    'grid': 'M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z',
+    'layers': 'M12 3L21 8L12 13L3 8ZM3 12L12 17L21 12M3 16L12 21L21 16',
+    'lock': 'M7 11V7L9 5H15L17 7V11M5 11H19V19L17 21H7L5 19ZM12 15V17',
+    'unlock': 'M8 11V7L10 5H15L17 7M5 11H19V19L17 21H7L5 19ZM12 15V17',
+    'settings': 'M9 3H15L17 7L21 9V15L17 17L15 21H9L7 17L3 15V9L7 7ZM12 9L15 12L12 15L9 12Z',
+    'eye': 'M2 12L7 6H17L22 12L17 18H7ZM10 10H14V14H10Z',
+    'clock': 'M8 3H16L21 8V16L16 21H8L3 16V8ZM12 7V12L16 14',
+    'shield': 'M4 4H20V12L12 21L4 12ZM12 8V14M9 11H15',
+    'terminal': 'M3 5H21V17L19 19H3ZM7 10L10 12.5L7 15M12 15H16',
+    'trash': 'M4 6H20M9 6V4H15V6M6 6L7 19L9 21H15L17 19L18 6M10 11V16M14 11V16',
+    'alert': 'M12 3L22 20H2ZM12 9V14M12 17V17.5',
+    'caution': 'M12 2L22 12L12 22L2 12ZM12 7V13M12 16V16.5',
+    'info': 'M8 3H16L21 8V16L16 21H8L3 16V8ZM12 11V16.5M12 7.5V8',
+    'crosshair': 'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15M12 8V16M8 12H16'
+  };
+  var ICONS = Object.keys(ICON_PATHS);
+  function Icon(props) {
+    var d = ICON_PATHS[props.name] || '';
+    var size = props.size || 16;
+    var a11y = props.label ? { role: 'img', 'aria-label': props.label } : { 'aria-hidden': 'true' };
+    return h('svg', Object.assign({
+      className: cx('cy-icon', props.className),
+      width: size, height: size, viewBox: '0 0 24 24',
+      fill: 'none', stroke: 'currentColor', strokeWidth: 2,
+      strokeLinecap: 'square', strokeLinejoin: 'miter'
+    }, a11y), h('path', { d: d }));
+  }
+
+  /* ---------- Toggle ---------- */
+  var toggleSeq = 0;
+  function Toggle(props) {
+    var idRef = React.useRef(null);
+    if (!idRef.current) idRef.current = props.id || 'cy-toggle-' + (++toggleSeq);
+    var id = idRef.current;
+    var controlled = props.checked !== undefined;
+    var st = React.useState(!!props.defaultChecked);
+    var on = controlled ? !!props.checked : st[0];
+    var word = on ? (props.onLabel || 'ON') : (props.offLabel || 'OFF');
+    function flip(e) {
+      if (props.disabled) return;
+      var next = !on;
+      if (!controlled) st[1](next);
+      if (props.onChange) props.onChange(next, e);
+    }
+    if (props.compact) {
+      return h('button', {
+        id: id, type: 'button', role: 'switch',
+        'aria-checked': on ? 'true' : 'false',
+        'aria-describedby': props.hint ? id + '-hint' : undefined,
+        disabled: props.disabled,
+        onClick: flip,
+        className: cx('cy-toggle', 'cy-toggle--compact', on && 'cy-toggle--on', props.disabled && 'cy-toggle--disabled', props.className)
+      },
+        h('span', { className: 'cy-toggle__tile-head' },
+          h('span', { className: 'cy-toggle__tile-label' }, props.label),
+          props.code ? h('span', { className: 'cy-toggle__code' }, props.code) : null),
+        h('span', { className: 'cy-toggle__block', 'aria-hidden': 'true' }),
+        h('span', { className: 'cy-toggle__state' }, word));
+    }
+    return h('div', { className: cx('cy-toggle', on && 'cy-toggle--on', props.disabled && 'cy-toggle--disabled', props.className) },
+      h('div', { className: 'cy-toggle__row' },
+        h('button', {
+          id: id, type: 'button', role: 'switch',
+          'aria-checked': on ? 'true' : 'false',
+          'aria-labelledby': props.label ? id + '-label' : undefined,
+          'aria-describedby': props.hint ? id + '-hint' : undefined,
+          disabled: props.disabled,
+          onClick: flip,
+          className: 'cy-toggle__switch'
+        }, h('span', { className: 'cy-toggle__thumb', 'aria-hidden': 'true' })),
+        h('span', { className: 'cy-toggle__state', 'aria-hidden': 'true' }, word),
+        props.label ? h('label', { id: id + '-label', htmlFor: id, className: 'cy-toggle__label' }, props.label) : null,
+        props.code ? h('span', { className: 'cy-toggle__code' }, props.code) : null),
+      props.hint ? h('span', { id: id + '-hint', className: 'cy-toggle__hint' }, props.hint) : null);
+  }
+
+  /* ---------- RadioGroup ---------- */
+  var radioSeq = 0;
+  function RadioGroup(props) {
+    var idRef = React.useRef(null);
+    if (!idRef.current) idRef.current = 'cy-radio-' + (++radioSeq);
+    var name = props.name || idRef.current;
+    var options = props.options || [];
+    var controlled = props.value !== undefined;
+    var st = React.useState(props.defaultValue);
+    var value = controlled ? props.value : st[0];
+    var variant = props.variant || 'list';
+    var hintId = idRef.current + '-hint';
+    return h('fieldset', {
+      className: cx('cy-radio', variant === 'tiles' && 'cy-radio--tiles', props.error && 'cy-field--error', props.className),
+      role: 'radiogroup',
+      'aria-invalid': props.error ? 'true' : undefined,
+      'aria-describedby': (props.hint || props.error) ? hintId : undefined,
+      disabled: props.disabled
+    },
+      props.label ? h('legend', { className: 'cy-field__label' },
+        h('span', null, props.label),
+        props.code ? h('span', null, props.code) : null) : null,
+      h('div', { className: 'cy-radio__opts' },
+        options.map(function (o, i) {
+          var checked = o.value === value;
+          var dis = !!(props.disabled || o.disabled);
+          return h('label', {
+            key: o.value,
+            className: cx('cy-radio__opt', checked && 'cy-radio__opt--checked', dis && 'cy-radio__opt--disabled')
+          },
+            h('input', {
+              type: 'radio', name: name, value: o.value,
+              checked: checked, disabled: dis,
+              className: 'cy-radio__input',
+              onChange: function () {
+                if (dis) return;
+                if (!controlled) st[1](o.value);
+                if (props.onChange) props.onChange(o.value);
+              }
+            }),
+            variant === 'tiles'
+              ? h('span', { className: 'cy-radio__tile' },
+                  h('span', { className: 'cy-radio__tile-head' },
+                    h('span', { className: 'cy-radio__tile-label' }, o.label),
+                    o.code ? h('span', { className: 'cy-radio__code' }, o.code) : null),
+                  h('span', { className: 'cy-radio__tile-bar', 'aria-hidden': 'true' }),
+                  o.hint ? h('span', { className: 'cy-radio__hint' }, o.hint) : null)
+              : h(React.Fragment, null,
+                  h('span', { className: 'cy-radio__box', 'aria-hidden': 'true' }),
+                  h('span', { className: 'cy-radio__text' },
+                    h('span', { className: 'cy-radio__line' },
+                      h('span', { className: 'cy-radio__label' }, o.label),
+                      o.code ? h('span', { className: 'cy-radio__code' }, o.code) : null),
+                    o.hint ? h('span', { className: 'cy-radio__hint' }, o.hint) : null)));
+        })),
+      (props.hint || props.error) ? h('div', { id: hintId, className: 'cy-field__hint' },
+        props.error ? h('span', { className: 'cy-field__flag' }, 'ALERT /') : null,
+        props.error || props.hint) : null);
+  }
+
+  /* ---------- Meter ---------- */
+  function Meter(props) {
+    var max = props.max || 100;
+    var tone = props.tone || 'neutral';
+    var segs = props.segments;
+    var vertical = props.orientation === 'vertical';
+    var rawVal = segs ? segs.reduce(function (s, seg) { return s + (Number(seg.value) || 0); }, 0) : (Number(props.value) || 0);
+    var val = Math.max(0, Math.min(max, rawVal));
+    var pct = max > 0 ? (val / max) * 100 : 0;
+    var text = props.display !== undefined ? props.display : String(Math.round(pct)) + '%';
+    var meterAttrs = {
+      role: 'meter',
+      'aria-label': props.label,
+      'aria-valuemin': 0,
+      'aria-valuemax': max,
+      'aria-valuenow': val,
+      'aria-valuetext': text
+    };
+    if (vertical) {
+      var ht = props.height || 120;
+      return h('div', Object.assign({ className: cx('cy-meter', 'cy-meter--vertical', tone !== 'neutral' && 'cy-meter--' + tone, props.className) }, meterAttrs),
+        h('div', { className: 'cy-meter__track', style: { height: ht + 'px' } },
+          h('span', { className: 'cy-meter__fill', style: { height: pct + '%' } }),
+          props.threshold !== undefined ? h('span', { className: 'cy-meter__threshold', style: { bottom: Math.max(0, Math.min(100, (props.threshold / max) * 100)) + '%' }, 'aria-hidden': 'true' }) : null),
+        h('span', { className: 'cy-meter__value' }, text),
+        props.label ? h('span', { className: 'cy-meter__label' }, props.label) : null);
+    }
+    return h('div', Object.assign({ className: cx('cy-meter', tone !== 'neutral' && 'cy-meter--' + tone, props.className) }, meterAttrs),
+      (props.label || text) ? h('div', { className: 'cy-meter__head' },
+        props.label ? h('span', { className: 'cy-meter__label' }, props.label) : h('span'),
+        h('span', { className: 'cy-meter__value' }, text)) : null,
+      segs
+        ? h('div', { className: 'cy-meter__track cy-meter__track--segmented' },
+            segs.map(function (seg, i) {
+              var s = seg.series || ((i % 4) + 1);
+              var w = max > 0 ? Math.max(0, (Number(seg.value) || 0) / max * 100) : 0;
+              return h('span', { key: seg.label + i, className: 'cy-meter__seg', style: { width: w + '%', background: 'var(--chart-' + s + ')' } });
+            }))
+        : h('div', { className: 'cy-meter__track' },
+            h('span', { className: 'cy-meter__fill', style: { width: pct + '%' } }),
+            props.threshold !== undefined ? h('span', { className: 'cy-meter__threshold', style: { left: Math.max(0, Math.min(100, (props.threshold / max) * 100)) + '%' }, 'aria-hidden': 'true' }) : null),
+      segs ? h('div', { className: 'cy-meter__legend' },
+        segs.map(function (seg, i) {
+          var s = seg.series || ((i % 4) + 1);
+          return h('span', { key: seg.label + i, className: 'cy-meter__key' },
+            h('span', { className: 'cy-meter__swatch', style: { background: 'var(--chart-' + s + ')' }, 'aria-hidden': 'true' }),
+            h('span', null, seg.label),
+            h('span', { className: 'cy-meter__key-val' }, String(seg.value)));
+        })) : null);
+  }
+
+  /* ---------- SlotGrid + Slot ---------- */
+  function Slot(props) {
+    if (props.empty) {
+      return h('div', { className: cx('cy-slot', 'cy-slot--empty', props.className), 'aria-hidden': 'true' },
+        h('span', { className: 'cy-slot__plus' }));
+    }
+    var tone = props.tone || 'neutral';
+    var interactive = typeof props.onClick === 'function';
+    var tag = interactive ? 'button' : 'div';
+    var extra = interactive ? { type: 'button', onClick: props.onClick, 'aria-pressed': props.selected ? 'true' : 'false' } : {};
+    return h(tag, Object.assign({
+      className: cx('cy-slot', tone !== 'neutral' && 'cy-slot--' + tone, props.selected && 'cy-slot--selected', interactive && 'cy-slot--interactive', props.className)
+    }, extra),
+      props.code ? h('span', { className: 'cy-slot__code' }, props.code) : null,
+      h('span', { className: 'cy-slot__body' }, props.children),
+      (props.label || props.count !== undefined) ? h('span', { className: 'cy-slot__foot' },
+        props.label ? h('span', { className: 'cy-slot__label' }, props.label) : h('span'),
+        props.count !== undefined ? h('span', { className: 'cy-slot__count' }, String(props.count)) : null) : null);
+  }
+  function SlotGrid(props) {
+    var style = props.columns
+      ? { gridTemplateColumns: 'repeat(' + props.columns + ', minmax(0, 1fr))' }
+      : { gridTemplateColumns: 'repeat(auto-fill, minmax(' + (props.minWidth || 128) + 'px, 1fr))' };
+    var blanks = [];
+    for (var i = 0; i < (props.empty || 0); i++) blanks.push(h(Slot, { key: 'empty-' + i, empty: true }));
+    return h('div', { className: cx('cy-slotgrid', props.className), style: style, role: props.label ? 'group' : undefined, 'aria-label': props.label },
+      props.children,
+      blanks);
+  }
+
+  /* ---------- Stepper ---------- */
+  function Stepper(props) {
+    var steps = props.steps || [];
+    var hasActive = props.active !== undefined;
+    return h('nav', { className: cx('cy-stepper-wrap', props.className), 'aria-label': props.label || 'Progress' },
+      h('ol', { className: 'cy-stepper' },
+        steps.map(function (st, i) {
+          var status = st.status || (hasActive ? (i < props.active ? 'done' : i === props.active ? 'active' : 'pending') : 'pending');
+          var code = st.code || String(i + 1).padStart(2, '0');
+          var interactive = typeof props.onSelect === 'function';
+          var head = h('span', { className: 'cy-stepper__node' }, code);
+          var text = h('span', { className: 'cy-stepper__text' },
+            h('span', { className: 'cy-stepper__label' }, st.label),
+            st.meta ? h('span', { className: 'cy-stepper__meta' }, st.meta) : null);
+          return h('li', {
+            key: st.id || code + '-' + i,
+            className: cx('cy-stepper__step', 'cy-stepper__step--' + status),
+            'aria-current': status === 'active' ? 'step' : undefined
+          },
+            i > 0 ? h('span', { className: cx('cy-stepper__rail', (status === 'done' || status === 'active') && 'cy-stepper__rail--done'), 'aria-hidden': 'true' }) : null,
+            interactive
+              ? h('button', { type: 'button', className: 'cy-stepper__btn', onClick: function () { props.onSelect(i); } }, head, text)
+              : h('span', { className: 'cy-stepper__inner' }, head, text));
+        })));
+  }
+
+  window.Cy = { Button: Button, Field: Field, Tabs: Tabs, Panel: Panel, Badge: Badge, Readout: Readout, Loader: Loader, GlyphLoader: GlyphLoader, GridLoader: GridLoader, Message: Message, Thinking: Thinking, ToolCall: ToolCall, CodeBlock: CodeBlock, Composer: Composer, StatusBar: StatusBar, Metric: Metric, Menu: Menu, InputGroup: InputGroup, Input: Input, Addon: Addon, Checkbox: Checkbox, Select: Select, ComboInput: ComboInput, Modal: Modal, AccentGround: AccentGround, RuleStack: RuleStack, Registration: Registration, TickStrip: TickStrip, SequenceLog: SequenceLog, Slug: Slug, Prose: Prose, Heading: Heading, PageHead: PageHead, Notice: Notice, Table: Table, ParamList: ParamList, Figure: Figure, Sidenote: Sidenote, Pager: Pager, NavTree: NavTree, PageToc: PageToc, EdgeRail: EdgeRail, SiteFoot: SiteFoot, TextMark: TextMark, Icon: Icon, ICONS: ICONS, Toggle: Toggle, RadioGroup: RadioGroup, Meter: Meter, SlotGrid: SlotGrid, Slot: Slot, Stepper: Stepper };
 })();

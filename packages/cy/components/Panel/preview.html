@@ -1,10 +1,16 @@
-<!-- @dsCard group="Containers" height=220 subtitle="default · bracketed · active" -->
+<!-- @dsCard group="Containers" height=380 subtitle="default · bracketed · active · header bar" -->
 <div id="root"></div>
 <script>
 var h = React.createElement, C = window.Cy;
 ReactDOM.createRoot(document.getElementById('root')).render(
-  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px', padding: '24px', background: 'var(--bg)' } },
-    h(C.Panel, { title: 'Manifest', code: 'REV.2' }, 'Twelve items logged. Two flagged for inspection.'),
-    h(C.Panel, { title: 'Sector 04', code: 'SEC-04 / LOWER', bracketed: true }, 'Atmosphere stable. Access restricted to cleared personnel.'),
-    h(C.Panel, { title: 'Route', code: 'RT-9X', active: true }, 'Selected route. Estimated transit four minutes.')));
+  h('div', { style: { display: 'flex', flexDirection: 'column', gap: '24px', padding: '24px', background: 'var(--bg)' } },
+    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' } },
+      h(C.Panel, { title: 'Manifest', code: 'REV.2' }, 'Twelve items logged. Two flagged for inspection.'),
+      h(C.Panel, { title: 'Sector 04', code: 'SEC-04 / LOWER', bracketed: true }, 'Atmosphere stable. Access restricted to cleared personnel.'),
+      h(C.Panel, { title: 'Route', code: 'RT-9X', active: true }, 'Selected route. Estimated transit four minutes.')),
+    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' } },
+      h(C.Panel, { bar: true, code: 'LOG-12', title: 'Snapshot saved', onClose: function () {} }, 'Stored in local cache.'),
+      h(C.Panel, { tone: 'accent', code: 'SYNC', title: 'Deploy verified', onClose: function () {}, footer: h(C.Button, { size: 'xs' }, 'View') }, 'All nodes report nominal state.'),
+      h(C.Panel, { tone: 'caution', code: 'TMR-04', title: 'Window closing', onClose: function () {} }, '00:02:14 remaining on relay lease.'),
+      h(C.Panel, { tone: 'alert', code: 'ERR-503', title: 'Uplink dropped', onClose: function () {}, footer: h(C.Button, { size: 'xs' }, 'Retry') }, 'Connection reset by remote peer.'))));
 </script>

@@ -29,6 +29,7 @@ The components are on `window.Cy`, their classes start with `cy-`, and the types
 | Caution | `caution`, `caution-text` | Warnings, timers. Lighter than `alert` so they separate in greyscale. |
 | Info | `info`, `info-text` | Info, links, second chart series. |
 | On signal | `on-signal` | Text on alert, caution and info fills. |
+| Chart series | `chart-1` to `chart-4` | Data series fills mapped to `accent-text`, `info-text`, `caution-text` and `alert-text`. |
 | Focus | `focus` | 2px ring, 2px offset. |
 | Identity | `brand-text` | The assistant's name in `Message`, list markers, `EdgeRail`, `SiteFoot`, `TextMark`. |
 
@@ -47,7 +48,7 @@ A theme may redefine any of these tokens plus `font-heading`, `font-display`, `f
 - **Numbers.** Zero-pad to fixed width (`07`, `0412.88`, `00:14:32`).
 - **Layout.** 12 columns, `space-6` gutters, `space-12` page margin on desktop, spacing on a 4px base.
 - **Strokes.** `stroke-hair` for rules, `stroke-rule` for marks and focus, `stroke-heavy` for the leading edge of an active row.
-- **Motion.** 80–160ms, linear or steep ease-out.
+- **Motion.** `motion-fast` (80ms), `motion-base` (160ms), `ease-snap` (`cubic-bezier(0.2, 0.9, 0.2, 1)`).
 
 ## Components
 
@@ -56,7 +57,7 @@ Each folder in `components/` has a README with usage rules and a preview.
 - **Button**: display caps; one `primary` per view, `danger` only for destructive actions.
 - **Field**: mono label, sans value; errors are prefixed `ALERT /`; `multiline` for a textarea.
 - **Tabs**: display caps with zero-padded indexes; selected tab underlined in `accent-text`.
-- **Panel**: `surface` container with title, marking code, optional crop brackets or accent leading edge.
+- **Panel**: `surface` container with title, marking code, optional crop brackets or accent leading edge; `bar` / `tone` adds a flush header bar with optional status word, close button, and footer.
 - **Badge**: mono status marking; alert/caution/info always carry a word.
 - **Readout**: tabular mono numbers with label, unit and ▲/▼ delta.
 - **Loader**: three stepping capsules plus a tracked caption.
@@ -65,13 +66,19 @@ Each folder in `components/` has a README with usage rules and a preview.
 - **Menu**: button-triggered dropdown or single-choice picker; items in sans, shortcut codes in mono.
 - **InputGroup** (+ `Input`, `Addon`): inputs, addons, buttons and menus joined edge to edge.
 - **Checkbox**: 16px square, `radius-1`, accent fill when checked.
+- **Toggle**: square-cornered switch (`role="switch"`) with explicit `ON`/`OFF` word; `compact` renders a vertical indicator tile.
+- **RadioGroup**: single-choice native radios in `list` or `tiles` layout.
 - **Select**: form dropdown; input-styled trigger, listbox with type-ahead; with `label` it uses the Field frame.
 - **ComboInput**: scope Select + text input + optional Checkbox flag + optional action, as one labelled control.
 - **Modal**: blocking dialog over `scrim`; focus trap, Esc to close. `tone="danger"` for destructive confirmations; give the safe action `data-autofocus`.
+- **Meter**: quantitative `role="meter"` bar with optional threshold mark, 4-series `chart-1`–`chart-4` segmented bar, or vertical column.
+- **SlotGrid** (+ `Slot`): hairline-framed resource/category tiles with top code strip, bottom count, and empty `+` crosshair placeholders.
+- **Stepper**: connected square-node progression track with optional interactive selection.
 - **StatusBar** (+ `Metric`): hairline-segmented bar for live readings, `xs` buttons and upward menus.
 
 Decoration, for posters, splash panels and hero cards:
 
+- **Icon**: 27 geometric 24×24 stroke icons with 45° chamfered corners and sharp status frames.
 - **AccentGround**: flips a region to full accent by remapping tokens locally; at most one per screen.
 - **RuleStack**: stacked heavy rules, middle third notched down half a pitch.
 - **Registration**: four plus marks around a focal element instead of a box.
@@ -95,7 +102,7 @@ Reading, for documentation pages and articles:
 - **Notice**: note, info, caution, alert or hazard aside.
 - **Table**: reference table with mono column labels.
 - **ParamList**: parameters with type, default and description.
-- **Figure**: bracketed frame with a caption.
+- **Figure**: bracketed frame with a caption; optional `treatment="duotone"` or `treatment="dither"`.
 - **Sidenote**: marker and note, in the margin when there is one.
 - **Pager**: previous and next page.
 - **NavTree**: site navigation in groups.
@@ -103,8 +110,6 @@ Reading, for documentation pages and articles:
 - **EdgeRail**: decorative strip that encodes the page's name and place.
 - **SiteFoot**: boot-screen footer, always dark.
 - **TextMark**: renders an SVG silhouette filled with repeated text.
-
-Still missing: toast, toggle, radio, an icon set, a chart palette, motion tokens.
 
 ## Page layouts
 

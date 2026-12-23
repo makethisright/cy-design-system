@@ -1,0 +1,23 @@
+<!-- @dsCard group="Data" height=270 subtitle="single · threshold · segmented · vertical" -->
+<div id="root"></div>
+<script>
+var h = React.createElement, C = window.Cy;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '32px', padding: '24px', background: 'var(--bg)', alignItems: 'start' } },
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '20px' } },
+      h(C.Meter, { label: 'CPU allocation', value: 64, max: 100, display: '64%', tone: 'accent', threshold: 80 }),
+      h(C.Meter, { label: 'Thermal load', value: 82, max: 100, display: '82°C', tone: 'caution', threshold: 75 }),
+      h(C.Meter, {
+        label: 'Storage partition', max: 100, display: '88 / 100 GB',
+        segments: [
+          { label: 'Core', value: 34, series: 1 },
+          { label: 'Logs', value: 22, series: 2 },
+          { label: 'Cache', value: 18, series: 3 },
+          { label: 'Temp', value: 14, series: 4 }
+        ]
+      })),
+    h('div', { style: { display: 'flex', gap: '20px', alignItems: 'flex-end' } },
+      h(C.Meter, { orientation: 'vertical', height: 112, label: 'S1', value: 78, display: '78', tone: 'accent' }),
+      h(C.Meter, { orientation: 'vertical', height: 112, label: 'S2', value: 44, display: '44', tone: 'info' }),
+      h(C.Meter, { orientation: 'vertical', height: 112, label: 'S3', value: 91, display: '91', tone: 'alert', threshold: 85 }))));
+</script>
