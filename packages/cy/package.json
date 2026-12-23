@@ -11,10 +11,11 @@
     "id": "cy",
     "wordmark": "cy",
     "claim": "Escape will page on-call",
-    "mark": "assets/mark.svg"
+    "mark": "assets/mark.svg",
+    "lockup": "assets/lockup.svg"
   },
   "types": "components/index.d.ts",
-  "files": ["assets/mark.svg", "components", "tokens.css", "tokens.json"],
+  "files": ["assets/mark.svg", "assets/lockup.svg", "components", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "react": "^18",
     "react-dom": "^18"

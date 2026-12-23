@@ -54,4 +54,4 @@ It contains no game assets, logos, emblems or wordmarks. The mark (`assets/mark.
 
 ## Mark and wordmark
 
-The mark is `assets/mark.svg` and inherits `currentColor`. Use `ink` in the top bar at 24px beside the wordmark, and `brand-text` in `SiteFoot` via `TextMark`. The wordmark is `NuCal` in mixed case (Inter Bold, never uppercase).
+The mark is `assets/mark.svg` and the combined wordmark lockup (`nu` with stacked `NuCaloric / Agricultural`) is `assets/lockup.svg`; both inherit `currentColor`. Use `ink` in the top bar at 24px, and `brand-text` in `SiteFoot` via `TextMark`. The short wordmark is `NuCal` in mixed case (Inter Bold, never uppercase).

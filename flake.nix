@@ -20,6 +20,7 @@
                 inherit (package.theme) id wordmark;
                 claim = package.theme.claim or null;
                 mark = if package.theme ? mark then "${root}/${package.theme.mark}" else null;
+                lockup = if package.theme ? lockup then "${root}/${package.theme.lockup}" else null;
                 # In load order: every theme sits on cy's own tokens.
                 tokens = [
                   "${packages}/cy/tokens.css"

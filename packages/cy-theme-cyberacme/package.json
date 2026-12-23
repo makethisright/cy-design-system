@@ -11,9 +11,10 @@
     "id": "cyberacme",
     "wordmark": "CyAc",
     "claim": "Everything runs on CyberAcme",
-    "mark": "assets/mark.svg"
+    "mark": "assets/mark.svg",
+    "lockup": "assets/lockup.svg"
   },
-  "files": ["assets/mark.svg", "fonts", "theme.css", "tokens.css", "tokens.json"],
+  "files": ["assets/mark.svg", "assets/lockup.svg", "fonts", "theme.css", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "@makethisright/cy": "^0.1.0"
   }

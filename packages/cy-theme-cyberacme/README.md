@@ -137,7 +137,7 @@ Four font roles plus the wordmark. Sizes come from cy; this theme sets the faces
 
 ## Mark and icons
 
-The mark is `assets/mark.svg`. It takes its colour from the text around it: `ink` in the top bar at 24px, in front of the wordmark, and `brand-text` in the footer. There it is drawn in characters by `TextMark`, with the claim as its phrases:
+The mark is `assets/mark.svg` and the combined wordmark lockup is `assets/lockup.svg`. Both take their colour from the text around them: `ink` in the top bar at 24px, and `brand-text` in the footer. There the mark is drawn in characters by `TextMark`, with the claim as its phrases:
 
 ```jsx
 <SiteFoot mark={<TextMark src="mark.svg" label="CyAc"

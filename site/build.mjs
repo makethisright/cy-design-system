@@ -20,10 +20,10 @@ const themes = readdirSync(new URL("packages/", root), { withFileTypes: true })
   .map(({ name }) => {
     const pkg = JSON.parse(read(`packages/${name}/package.json`));
     if (!pkg.theme) return null;
-    const { id, wordmark, claim = null, mark = null } = pkg.theme;
+    const { id, wordmark, claim = null, mark = null, lockup = null } = pkg.theme;
     const hasStylesheet = existsSync(new URL(`packages/${name}/theme.css`, root));
     const hasFonts = existsSync(new URL(`packages/${name}/fonts`, root));
-    return { dir: name, id, wordmark, claim, mark, hasStylesheet, hasFonts };
+    return { dir: name, id, wordmark, claim, mark, lockup, hasStylesheet, hasFonts };
   })
   .filter(Boolean)
   .sort((a, b) => (a.id === "cy" ? -1 : b.id === "cy" ? 1 : a.id.localeCompare(b.id)));
@@ -33,6 +33,7 @@ mkdirSync(out);
 for (const [from, to] of [
   ["packages/cy/tokens.css", "cy/tokens.css"],
   ["packages/cy/assets/mark.svg", "cy/mark.svg"],
+  ["packages/cy/assets/lockup.svg", "cy/lockup.svg"],
   ["packages/cy/components/bundle.css", "cy/bundle.css"],
   ["packages/cy/components/bundle.js", "cy/bundle.js"],
   ["node_modules/react/umd/react.production.min.js", "react.js"],
@@ -49,6 +50,7 @@ for (const t of themes) {
   cpSync(new URL(`packages/${t.dir}/tokens.css`, root), new URL(`${t.dir}/tokens.css`, out));
   if (t.hasStylesheet) cpSync(new URL(`packages/${t.dir}/theme.css`, root), new URL(`${t.dir}/theme.css`, out));
   if (t.mark) cpSync(new URL(`packages/${t.dir}/${t.mark}`, root), new URL(`${t.dir}/mark.svg`, out));
+  if (t.lockup) cpSync(new URL(`packages/${t.dir}/${t.lockup}`, root), new URL(`${t.dir}/lockup.svg`, out));
   if (t.hasFonts) cpSync(new URL(`packages/${t.dir}/fonts`, root), new URL(`${t.dir}/fonts`, out), { recursive: true });
 }
 
@@ -57,11 +59,12 @@ const themeLinks = themes
   .map((t) => `<link rel="stylesheet" href="${t.dir}/${t.hasStylesheet ? "theme.css" : "tokens.css"}" data-brand-sheet="${t.id}" disabled>`)
   .join("\n");
 const brandCss = themes.map((t) => `html[data-brand="${t.id}"] [data-brand-only="${t.id}"] { display: contents; }`).join("\n");
-const themeManifest = JSON.stringify(themes.map(({ id, wordmark, claim, mark, dir }) => ({
+const themeManifest = JSON.stringify(themes.map(({ id, wordmark, claim, mark, lockup, dir }) => ({
   id,
   wordmark,
   claim,
   mark: mark ? `${dir}/mark.svg` : "cy/mark.svg",
+  lockup: lockup ? `${dir}/lockup.svg` : null,
 })));
 
 const document = (title, head, body, lockedTheme = null) => `<!doctype html>
@@ -131,6 +134,9 @@ const groups = ["Packages", ...GROUPS].map((label) => ({
 const logos = Object.fromEntries(
   themes.filter((t) => t.mark).map((t) => [t.id, read(`packages/${t.dir}/${t.mark}`).replace("<svg ", '<svg class="site-logo" aria-hidden="true" ')]),
 );
+const lockups = Object.fromEntries(
+  themes.filter((t) => t.lockup).map((t) => [t.id, read(`packages/${t.dir}/${t.lockup}`).replace("<svg ", `<svg class="site-lockup" role="img" aria-label="${t.wordmark}" `)]),
+);
 
 const toggle = (param, value, label) => h("button", { type: "button", className: "cy-btn cy-btn--s", "data-param": param, "data-value": value }, label);
 
@@ -158,8 +164,12 @@ pages.forEach((page, i) => {
     h("header", { className: "cy-topbar" },
       h("a", { className: "cy-topbar__name", href: "index.html" },
         ...themes.map((t) => h("span", { key: t.id, "data-brand-only": t.id },
-          logos[t.id] ? h("span", { style: { display: "contents" }, ...html(logos[t.id]) }) : null,
-          h("span", null, t.wordmark)))),
+          lockups[t.id]
+            ? h("span", { style: { display: "contents" }, ...html(lockups[t.id]) })
+            : [
+                logos[t.id] ? h("span", { key: "mark", style: { display: "contents" }, ...html(logos[t.id]) }) : null,
+                h("span", { key: "wordmark" }, t.wordmark),
+              ]))),
       h("a", { className: "cy-topbar__contents", href: "#contents" }, "Contents"),
       h("a", { href: "https://github.com/makethisright/cy-design-system" }, "GitHub"),
       h("div", { className: "cy-topbar__end" },

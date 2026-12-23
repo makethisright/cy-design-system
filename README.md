@@ -14,14 +14,14 @@
 A theme is a folder in `packages` with:
 
 - `tokens.json`, and the `tokens.css` that `npm run tokens` makes from it.
-- `package.json` with a `theme`: its `id` and `wordmark`, and optionally a `claim` (one line, without a full stop) and a `mark` (path to an SVG that takes its colour from `currentColor`).
+- `package.json` with a `theme`: its `id` and `wordmark`, and optionally a `claim` (one line, without a full stop), a `mark` (path to an icon-only SVG that takes its colour from `currentColor`), and a `lockup` (path to an SVG combining the mark and name, also using `currentColor`).
 - Optionally `theme.css`, which imports `tokens.css` and declares the faces, one `@font-face` per line, and `fonts/` with their files and licences (`.txt`). Whoever builds from a theme may cut `.woff2` files down to the characters they need. A font whose terms don't allow that goes in as `.ttf`.
 
 The flake lists them all as `themes.<id>`, so other flakes pick up a new theme without naming it:
 
 ```nix
 inputs.cy-design-system.url = "github:makethisright/cy-design-system";
-# themes.cyberacme = { id, wordmark, claim, mark, tokens, stylesheet, fonts }
+# themes.cyberacme = { id, wordmark, claim, mark, lockup, tokens, stylesheet, fonts }
 ```
 
-`tokens` is a list of files in load order, starting with cy's own. `claim`, `mark`, `stylesheet` and `fonts` are null when a theme has none.
+`tokens` is a list of files in load order, starting with cy's own. `claim`, `mark`, `lockup`, `stylesheet` and `fonts` are null when a theme has none.

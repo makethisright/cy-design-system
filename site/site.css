@@ -2,6 +2,7 @@ body { margin: 0; }
 [data-brand-only] { display: none; }
 
 .site-logo { width: 24px; height: 24px; }
+.site-lockup { display: block; width: auto; height: 24px; }
 .site-toggle { display: flex; }
 .site-toggle .cy-btn + .cy-btn { margin-left: calc(-1 * var(--stroke-hair)); }
 .site-toggle .cy-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
