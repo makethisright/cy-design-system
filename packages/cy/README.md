@@ -1,6 +1,6 @@
 # cy
 
-React components and neutral design tokens (greys, one blue accent, system fonts, square corners). Themes override colours and typefaces, as in [cy-theme-cyberacme](../cy-theme-cyberacme).
+React components and Cradle default design tokens (void/chalk neutrals, hot pink accent, Jost headings, system body/mono, square corners). Themes override colours and typefaces, as in [cy-theme-cyberacme](../cy-theme-cyberacme).
 
 ## Use
 

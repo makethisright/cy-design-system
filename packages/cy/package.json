@@ -9,13 +9,13 @@
   },
   "theme": {
     "id": "cy",
-    "wordmark": "cy",
+    "wordmark": "Cradle",
     "claim": "Escape will page on-call",
     "mark": "assets/mark.svg",
     "lockup": "assets/lockup.svg"
   },
   "types": "components/index.d.ts",
-  "files": ["assets/mark.svg", "assets/lockup.svg", "components", "tokens.css", "tokens.json"],
+  "files": ["assets/mark.svg", "assets/lockup.svg", "components", "fonts", "theme.css", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "react": "^18",
     "react-dom": "^18"
