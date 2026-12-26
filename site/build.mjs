@@ -32,6 +32,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 for (const [from, to] of [
   ["packages/cy/tokens.css", "cy/tokens.css"],
+  ["packages/cy/theme.css", "cy/theme.css"],
+  ["packages/cy/fonts", "cy/fonts"],
   ["packages/cy/assets/mark.svg", "cy/mark.svg"],
   ["packages/cy/assets/lockup.svg", "cy/lockup.svg"],
   ["packages/cy/components/bundle.css", "cy/bundle.css"],
@@ -73,7 +75,7 @@ const document = (title, head, body, lockedTheme = null) => `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
-<link rel="stylesheet" href="cy/tokens.css">
+<link rel="stylesheet" href="cy/theme.css">
 ${themeLinks}
 <style>${brandCss}</style>
 <script>window.CY_THEMES = ${themeManifest};</script>
