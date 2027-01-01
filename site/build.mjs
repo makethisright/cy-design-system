@@ -100,7 +100,10 @@ function readme(path) {
       return renderToStaticMarkup(h(Cy.Heading, { id, level: depth }, h("span", html(this.parser.parseInline(tokens)))));
     },
     link({ href, tokens }) {
-      const page = href.replace(/^\.\.\/([\w-]+)$/, (_, name) => (name === "cy" ? "index.html" : `${name}.html`));
+      const page = href
+        .replace(/^\.\.\/([\w-]+)$/, (_, name) => (name === "cy" ? "index.html" : `${name}.html`))
+        .replace(/^(?:\.\/)?COPY\.md$/, "copy.html")
+        .replace(/^components\/([\w-]+)(?:\/README\.md)?$/, "$1.html");
       return `<a href="${page}">${this.parser.parseInline(tokens)}</a>`;
     },
   };
@@ -125,11 +128,20 @@ const packages = themes.map((t) => ({
   href: t.id === "cy" ? "index.html" : `${t.dir}.html`,
   lockedTheme: t.id === "cy" ? null : t.id,
 }));
-const pages = [...packages, ...GROUPS.flatMap((group) => components.filter((c) => c.group === group))];
+const guides = [
+  {
+    ...readme("packages/cy/COPY.md"),
+    group: "Guides",
+    href: "copy.html",
+    source: "packages/cy/COPY.md",
+    lockedTheme: null,
+  },
+];
+const pages = [...packages, ...guides, ...GROUPS.flatMap((group) => components.filter((c) => c.group === group))];
 const missing = components.filter((c) => !pages.includes(c));
 if (missing.length) throw new Error(`no such group: ${missing.map((c) => `${c.title} (${c.group})`).join(", ")}`);
 
-const groups = ["Packages", ...GROUPS].map((label) => ({
+const groups = ["Packages", "Guides", ...GROUPS].map((label) => ({
   label,
   items: pages.filter((p) => p.group === label).map((p) => ({ label: p.title, href: p.href })),
 }));
@@ -158,6 +170,7 @@ const footerAssets = [
 
 pages.forEach((page, i) => {
   const isPackage = page.group === "Packages";
+  const isGuide = page.group === "Guides";
   const siblings = pages.filter((p) => p.group === page.group);
   const link = (p) => p && { label: p.title, href: p.href };
   const place = siblings.indexOf(page) + 1;
@@ -185,11 +198,15 @@ pages.forEach((page, i) => {
           h(Cy.PageHead, {
             accent: true,
             title: page.title,
-            crumbs: [{ label: isPackage ? "Packages" : "Components" }, ...(isPackage ? [] : [{ label: page.group }])],
+            crumbs: [{ label: isPackage ? "Packages" : isGuide ? "Guides" : "Components" }, ...(isPackage || isGuide ? [] : [{ label: page.group }])],
             lead: h("span", html(page.lead)),
-            meta: isPackage ? [{ label: "Folder", value: `packages/${page.title}` }] : [{ label: "Global", value: `window.Cy.${page.title}` }],
+            meta: isPackage
+              ? [{ label: "Folder", value: `packages/${page.title}` }]
+              : isGuide
+                ? [{ label: "File", value: page.source }]
+                : [{ label: "Global", value: `window.Cy.${page.title}` }],
           }),
-          isPackage ? null : h("div", null,
+          isPackage || isGuide ? null : h("div", null,
             page.subtitle ? h("p", { className: "cy-mark site-subtitle" }, page.subtitle) : null,
             h("iframe", { src: `${page.title}.preview.html`, title: `${page.title} preview`, height: page.height })),
           h(Cy.Prose, { as: "article", ...html(page.body) }),
