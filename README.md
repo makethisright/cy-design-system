@@ -4,7 +4,7 @@
 
 | Package | What it is |
 | --- | --- |
-| [`packages/cy`](packages/cy) | Components and neutral tokens |
+| [`packages/cy`](packages/cy) | Components, neutral tokens, and the [copy guide](packages/cy/COPY.md) |
 | [`packages/cy-theme-cyberacme`](packages/cy-theme-cyberacme) | CyberAcme colours, fonts and brand rules, a fan homage |
 
 `npm run tokens` rewrites each package's `tokens.css` from its `tokens.json`. `npm run site` builds the rendered pages into `_site`, one per component, from its README and preview.

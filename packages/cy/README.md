@@ -45,6 +45,7 @@ A theme may redefine any of these tokens plus `font-heading`, `font-display`, `f
 - **Do not rely on colour alone.** Pair state colours with a label (`ALERT`, `CAUTION`) or a glyph.
 - **Type.** Use `font-heading` for page and section headings. Use `font-display` (uppercase) for posters, large numerals, tabs, buttons, and `Panel`, `Modal`, and `Slug` titles. Use `font-sans` for text longer than one line. Use `font-mono` for labels, codes, units, and aligned numbers. Keep text at least 11px. Interface text is 14/20; reading text is 16/26 with a maximum width of `measure`.
 - **Headings.** Do not prefix headings with numbers.
+- **Copy.** Follow the [copy guide](COPY.md) for action verbs, CLI wording, error messages, and prose.
 - **Numbers.** Zero-pad to fixed width (`07`, `0412.88`, `00:14:32`).
 - **Layout.** 12 columns, `space-6` gutters, `space-12` page margin on desktop, spacing on a 4px base.
 - **Strokes.** `stroke-hair` for rules, `stroke-rule` for marks and focus, `stroke-heavy` for the leading edge of an active row.

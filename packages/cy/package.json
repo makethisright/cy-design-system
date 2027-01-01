@@ -15,7 +15,7 @@
     "lockup": "assets/lockup.svg"
   },
   "types": "components/index.d.ts",
-  "files": ["assets/mark.svg", "assets/lockup.svg", "components", "fonts", "theme.css", "tokens.css", "tokens.json"],
+  "files": ["COPY.md", "assets/mark.svg", "assets/lockup.svg", "components", "fonts", "theme.css", "tokens.css", "tokens.json"],
   "peerDependencies": {
     "react": "^18",
     "react-dom": "^18"
