@@ -44,8 +44,8 @@ Use the canonical verb for each operation. Do not mix synonyms across commands, 
 
 | Verb | Use when | Do not use | Example |
 | --- | --- | --- | --- |
-| `delete` | Permanently destroy a resource and its backing data. Pair with `create`. | `destroy`, `erase`, `purge` (as command) | `Delete token` |
-| `remove` | Detach an item from a parent, or remove a resource while keeping its backing data unless `--purge` is passed. Pair with `add` (or `create` when non-destructive by default). | `drop`, `unlink` | `cradle rm web`, `Remove route` |
+| `delete` | Permanently destroy a resource and its backing data. Pair with `create`. | `destroy`, `erase`, `purge` (as command), `rm` (as canonical name) | `cradle token delete <id>`, `Delete token` |
+| `remove` | Detach an item from a parent, or remove a resource while keeping its backing data unless `--purge` is passed. Pair with `add` (or `create` when non-destructive by default). | `drop`, `unlink`, `rm` (as canonical name) | `cradle box remove web`, `Remove route` |
 | `clear` | Empty the contents of a container, filter, search field, or log without deleting the container. | `empty`, `wipe`, `reset` | `Clear filters`, `Clear log` |
 | `prune` | Destroy unreferenced or expired cached artefacts (such as unused images). | `gc`, `clean`, `sweep` | `cradle prune` |
 
@@ -128,9 +128,8 @@ CLI subcommands may use `login` and `logout` (`cradle login`, `cradle logout`) a
 
 ## CLI conventions
 
-- **Command grammar.** Use `<noun> <verb>` for resource management (`cradle network create`, `cradle network list`, `cradle network show <id>`, `cradle network remove <id>`). When a CLI has one primary resource (such as boxes in `cradle`), its verbs may sit at the top level alongside global operations (`cradle start`, `cradle stop`, `cradle exec`, `cradle login`).
-- **One verb style across the CLI.** Pick either full English verbs (`list`, `remove`) or short Unix verbs (`ls`, `rm`) and apply that choice to every resource group. Do not mix `new`, `create`, and `add` for the same kind of operation, and do not mix noun-only subcommands (`routes`, `rules`) with verb subcommands unless the group is explicitly a read-only view.
-- **Canonical names only.** List only the canonical verb in `--help`. If short aliases exist for interactive use, mark them explicitly as aliases and do not use them in examples or docs.
+- **Command grammar.** Use `<noun> <verb>` for resource management (`cradle box create`, `cradle box list`, `cradle box show <id>`, `cradle box delete <id>`). Reserve top-level verbs for global operations (`cradle init`, `cradle run`, `cradle login`, `cradle update`).
+- **Canonical names only.** List only the canonical verb in `--help`. If short aliases exist for interactive use (such as `ls` or `rm`), mark them explicitly as aliases and do not use them in examples or docs.
 - **Flags.**
   - Use lowercase `kebab-case` (`--dry-run`, `--output-format`).
   - Boolean flags must default to `false` and name the enabled state (`--force`, `--quiet`, `--json`). Use `--no-<flag>` only to invert a flag that defaults to `true` (`--no-colour`). Never write double negatives (`--no-skip-verify`).
@@ -211,7 +210,7 @@ CLI subcommands may use `login` and `logout` (`cradle login`, `cradle logout`) a
 | `delete` | `destroy`, `erase`, `purge` (verb) | Permanent destruction |
 | `remove` | `unlink`, `detach` (for lists), `drop` | Detach, or remove while keeping data (`--purge` to destroy) |
 | `show` | `describe`, `inspect`, `view` | Single-item detail |
-| `list` | `enum`, `all` | Collection output (or `ls` consistently across a CLI) |
+| `list` | `ls` (canonical), `enum`, `all` | Collection output |
 | `edit` | `modify`, `alter` | Open for user changes |
 | `set` / `unset` | `assign`, `configure`, `store` | Single key, secret, or credential |
 | `replace` | `overwrite` | Explicit overwrite of an existing secret or credential |
